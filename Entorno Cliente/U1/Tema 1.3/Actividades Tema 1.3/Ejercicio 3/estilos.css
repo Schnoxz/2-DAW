@@ -1,0 +1,13 @@
+/* CSS: solo la maquetación de los botones */
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 30px auto;
+}
+
+button {
+  margin-right: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
