@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.7.5 · Banner de consentimiento RGPD</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-actividad">
+    <p class="volver"><a href="index.html">&larr; Volver al índice</a></p>
+
+    <header>
+        <h1>Actividad 3.7.5 · Banner de consentimiento RGPD</h1>
+        <p class="subtitulo">
+            La cookie <code>rgpd_consentimiento</code> decide si el banner se muestra. Es
+            una cookie técnica, sin datos personales.
+        </p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Estado del consentimiento</h2>
+            <p id="estado-cookie" class="visor" role="status"></p>
+            <p id="estado" class="visor" role="status"></p>
+            <div class="botones-accion">
+                <button id="btn-restablecer" class="secundario">Restablecer consentimiento</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- El banner se coloca abajo y se oculta con la clase .oculto -->
+    <aside id="banner-cookies" class="banner-cookies oculto">
+        <div class="banner-texto">
+            <strong>Cookies y privacidad</strong>
+            <p>
+                Usamos cookies técnicas para guardar tu decisión. No instalamos cookies de
+                analítica ni de publicidad, así que no hay nada más que aceptar.
+            </p>
+        </div>
+        <div class="banner-botones">
+            <button id="btn-rechazar" class="secundario">Rechazar</button>
+            <button id="btn-aceptar">Aceptar todas</button>
+        </div>
+    </aside>
+
+    <script src="js/rgpd.js"></script>
+</body>
+</html>

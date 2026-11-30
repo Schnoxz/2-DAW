@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.7.4 · Carrito reactivo multi-pestaña</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-actividad">
+    <p class="volver"><a href="index.html">&larr; Volver al índice</a></p>
+
+    <header>
+        <h1>Actividad 3.7.4 · Carrito reactivo multi-pestaña</h1>
+        <p class="subtitulo">
+            Abre esta página en dos pestañas. Lo que añadas en una aparece en la otra sin
+            recargar, porque las dos escuchan el evento <code>storage</code>.
+        </p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Tienda de componentes</h2>
+            <ul class="catalogo" id="catalogo"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Carrito</h2>
+            <table id="tabla-carrito">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-carrito"></tbody>
+            </table>
+
+            <p class="resumen" id="resumen"></p>
+
+            <div class="botones-accion">
+                <button id="btn-vaciar" class="peligro">Vaciar carrito</button>
+            </div>
+
+            <p id="estado" class="visor" role="status"></p>
+        </section>
+    </main>
+
+    <script src="js/carrito.js"></script>
+</body>
+</html>

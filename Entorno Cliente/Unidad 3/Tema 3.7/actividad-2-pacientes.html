@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.7.2 · Pacientes persistentes</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-actividad">
+    <p class="volver"><a href="index.html">&larr; Volver al índice</a></p>
+
+    <header>
+        <h1>Actividad 3.7.2 · Pacientes persistentes</h1>
+        <p class="subtitulo">
+            La tabla de la actividad 3.5.1 guardada en <code>localStorage</code> bajo la
+            clave <code>pacientes_dwec</code>. Al recargar, la tabla se reconstruye.
+        </p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Pacientes registrados</h2>
+            <div class="botones-accion">
+                <button id="btn-abrir-modal">+ Registrar nuevo paciente</button>
+                <button id="btn-vaciar" class="peligro">Vaciar almacenamiento</button>
+            </div>
+
+            <table id="tabla-pacientes">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre completo</th>
+                        <th>Especialidad</th>
+                        <th>Fecha de cita</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla"></tbody>
+            </table>
+
+            <p id="estado" class="visor" role="status"></p>
+        </section>
+    </main>
+
+    <dialog id="modal-paciente">
+        <article>
+            <header class="cabecera-modal">
+                <h2>Alta de nuevo paciente</h2>
+                <button type="button" id="btn-cerrar-x" aria-label="Cerrar">&times;</button>
+            </header>
+
+            <form id="form-paciente" method="dialog">
+                <div class="campo">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" minlength="2" required
+                           placeholder="Ej. Ana Pérez Ruiz">
+                </div>
+                <div class="campo">
+                    <label for="especialidad">Especialidad</label>
+                    <select id="especialidad" name="especialidad" required>
+                        <option value="" disabled selected>Selecciona una especialidad...</option>
+                        <option value="Cardiología">Cardiología</option>
+                        <option value="Dermatología">Dermatología</option>
+                        <option value="Traumatología">Traumatología</option>
+                        <option value="Pediatría">Pediatría</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="fecha">Fecha de cita</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+                <div class="botones-accion pie-modal">
+                    <button type="submit" value="cancelar" formnovalidate class="secundario">Cancelar</button>
+                    <button type="submit" value="guardar">Guardar cita</button>
+                </div>
+            </form>
+        </article>
+    </dialog>
+
+    <script src="js/pacientes.js"></script>
+</body>
+</html>

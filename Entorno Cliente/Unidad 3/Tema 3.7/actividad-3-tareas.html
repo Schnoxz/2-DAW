@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.7.3 · Lista de tareas de clase</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-actividad">
+    <p class="volver"><a href="index.html">&larr; Volver al índice</a></p>
+
+    <header>
+        <h1>Actividad 3.7.3 · Lista de tareas de clase</h1>
+        <p class="subtitulo">
+            Un array de cadenas en <code>localStorage</code>, serializado con
+            <code>JSON.stringify()</code> y reconstruido con <code>JSON.parse()</code> al
+            recargar.
+        </p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Tareas pendientes</h2>
+
+            <div class="campo">
+                <label for="nueva-tarea">Nueva tarea</label>
+                <input type="text" id="nueva-tarea" placeholder="Ej. Estudiar el BOM">
+            </div>
+
+            <div class="botones-accion">
+                <button id="btn-anadir">Añadir tarea</button>
+                <button id="btn-limpiar" class="peligro">Limpiar todo</button>
+            </div>
+
+            <ul id="lista-tareas" class="lista-tareas"></ul>
+            <p id="estado" class="visor" role="status"></p>
+        </section>
+    </main>
+
+    <script src="js/tareas.js"></script>
+</body>
+</html>

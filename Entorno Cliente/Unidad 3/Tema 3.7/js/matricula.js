@@ -1,23 +1,36 @@
-// js/matricula.js
-// Actividad 3.7.6 · Asistente de matrícula en dos pasos con sessionStorage.
-// Cada paso guarda un JSON y una clave "matricula_fase" dice por dónde iba.
+// Actividad 3.7.6 - Asistente de matrícula en dos pasos con sessionStorage.
 
-var CLAVE_PASO1 = "matricula_paso1";
-var CLAVE_PASO2 = "matricula_paso2";
-var CLAVE_FASE = "matricula_fase";
+const CLAVE_PASO1 = "matricula_paso1";
+const CLAVE_FASE = "matricula_fase";
 
-var paso1 = document.getElementById("paso1");
-var paso2 = document.getElementById("paso2");
-var resumenFinal = document.getElementById("resumenFinal");
-var visorMatricula = document.getElementById("visorMatricula");
-var campoNombre = document.getElementById("campoNombre");
-var campoDni = document.getElementById("campoDni");
-var cuerpoResumen = document.getElementById("cuerpoResumen");
+const fase1 = document.getElementById("fase-1");
+const fase2 = document.getElementById("fase-2");
+const resumen = document.getElementById("resumen");
+const textoResumen = document.getElementById("texto-resumen");
+const estado = document.getElementById("estado");
+const campoNombre = document.getElementById("nombre");
+const campoDni = document.getElementById("dni");
 
-// leerJSON($clave)
-// Devuelve el objeto guardado o null si no existe o no es JSON válido.
-function leerJSON(clave) {
-  var crudo = sessionStorage.getItem(clave);
+// mostrarFase(numero)
+// Enseña la fase indicada (1, 2 o "resumen") y esconde las otras dos.
+// No devuelve nada.
+function mostrarFase(numero) {
+  fase1.classList.toggle("oculto", numero !== 1);
+  fase2.classList.toggle("oculto", numero !== 2);
+  resumen.classList.toggle("oculto", numero !== "resumen");
+}
+
+// guardarPaso1(nombre, dni)
+// Serializa los datos personales en sessionStorage. No devuelve nada.
+function guardarPaso1(nombre, dni) {
+  sessionStorage.setItem(CLAVE_PASO1, JSON.stringify({ nombre: nombre, dni: dni }));
+  sessionStorage.setItem(CLAVE_FASE, "2");
+}
+
+// leerPaso1()
+// Devuelve el objeto guardado, o null si no hay nada o el JSON está roto.
+function leerPaso1() {
+  const crudo = sessionStorage.getItem(CLAVE_PASO1);
   if (crudo === null) {
     return null;
   }
@@ -25,173 +38,95 @@ function leerJSON(clave) {
   try {
     return JSON.parse(crudo);
   } catch (error) {
-    console.error("JSON inválido en " + clave, error);
+    console.error("Datos del paso 1 corruptos:", error);
     return null;
   }
 }
 
-// guardarJSON($clave, $valor)
-// Serializa un objeto y lo guarda. No devuelve nada.
-function guardarJSON(clave, valor) {
-  sessionStorage.setItem(clave, JSON.stringify(valor));
-}
-
-// avisarMatricula($mensaje)
-// Escribe un aviso en el visor del asistente. No devuelve nada.
-function avisarMatricula(mensaje) {
-  visorMatricula.textContent = mensaje;
-}
-
-// mostrarPaso($numero)
-// Enseña un paso y esconde el otro y el resumen. No devuelve nada.
-function mostrarPaso(numero) {
-  paso1.hidden = numero !== 1;
-  paso2.hidden = numero !== 2;
-  resumenFinal.hidden = true;
-  visorMatricula.textContent = "";
-}
-
-// rellenarPaso1($datos)
-// Vuelca los datos guardados en los campos. No devuelve nada.
-function rellenarPaso1(datos) {
-  if (datos === null) {
-    return;
-  }
-  campoNombre.value = datos.nombre || "";
-  campoDni.value = datos.dni || "";
-}
-
 // modulosSeleccionados()
-// Devuelve un array con los valores de los checkboxes marcados.
+// Devuelve un array con los valores de las casillas marcadas.
 function modulosSeleccionados() {
-  var marcados = document.querySelectorAll('input[name="modulo"]:checked');
-  var lista = [];
+  const marcadas = document.querySelectorAll("input[name=modulos]:checked");
+  const valores = [];
 
-  for (var i = 0; i < marcados.length; i++) {
-    lista.push(marcados[i].value);
+  for (const casilla of marcadas) {
+    valores.push(casilla.value);
   }
-
-  return lista;
+  return valores;
 }
 
-// marcarModulos($lista)
-// Marca los checkboxes que vengan en el array. No devuelve nada.
-function marcarModulos(lista) {
-  var casillas = document.querySelectorAll('input[name="modulo"]');
+// Paso 1 -> Paso 2
+fase1.addEventListener("submit", function (evento) {
+  evento.preventDefault();
 
-  for (var i = 0; i < casillas.length; i++) {
-    casillas[i].checked = lista.indexOf(casillas[i].value) !== -1;
-  }
-}
+  const nombre = campoNombre.value.trim();
+  const dni = campoDni.value.trim();
 
-// guardarPaso2()
-// Guarda la selección actual de módulos. No devuelve nada.
-function guardarPaso2() {
-  guardarJSON(CLAVE_PASO2, { modulos: modulosSeleccionados() });
-}
-
-// irAlPaso2()
-// Valida el paso 1, lo guarda y pasa a la selección de módulos.
-// No devuelve nada.
-function irAlPaso2() {
-  var nombre = campoNombre.value.trim();
-  var dni = campoDni.value.trim();
-
+  // Los required del HTML ya lo impiden, pero lo comprobamos por si acaso
   if (nombre === "" || dni === "") {
-    avisarMatricula("Nombre y DNI son obligatorios para continuar.");
+    estado.textContent = "Nombre y DNI son obligatorios.";
     return;
   }
 
-  guardarJSON(CLAVE_PASO1, { nombre: nombre, dni: dni });
-  sessionStorage.setItem(CLAVE_FASE, "2");
+  guardarPaso1(nombre, dni);
+  mostrarFase(2);
+  estado.textContent = "Paso 1 guardado en sessionStorage.";
+});
 
-  var guardado = leerJSON(CLAVE_PASO2);
-  if (guardado !== null && Array.isArray(guardado.modulos)) {
-    marcarModulos(guardado.modulos);
+// Paso 2 -> Paso 1 (recuperando lo escrito)
+document.getElementById("btn-atras").addEventListener("click", function () {
+  const datos = leerPaso1();
+  if (datos !== null) {
+    campoNombre.value = datos.nombre;
+    campoDni.value = datos.dni;
   }
 
-  mostrarPaso(2);
-}
-
-// volverAlPaso1()
-// Guarda la selección, vuelve atrás y recupera los datos personales.
-// No devuelve nada.
-function volverAlPaso1() {
-  guardarPaso2();
   sessionStorage.setItem(CLAVE_FASE, "1");
-  rellenarPaso1(leerJSON(CLAVE_PASO1));
-  mostrarPaso(1);
-}
+  mostrarFase(1);
+  estado.textContent = "Vuelves al paso 1 con tus datos.";
+});
 
-// confirmarMatricula()
-// Recupera los dos pasos, pinta el resumen y vacía el sessionStorage.
-// No devuelve nada.
-function confirmarMatricula() {
-  guardarPaso2();
+// Confirmar matrícula
+fase2.addEventListener("submit", function (evento) {
+  evento.preventDefault();
 
-  var datos1 = leerJSON(CLAVE_PASO1);
-  var datos2 = leerJSON(CLAVE_PASO2);
-  var modulos = datos2 !== null && Array.isArray(datos2.modulos) ? datos2.modulos : [];
-
-  if (datos1 === null) {
-    avisarMatricula("Se han perdido los datos del primer paso. Vuelve a empezar.");
-    return;
-  }
-  if (modulos.length === 0) {
-    avisarMatricula("Marca al menos un módulo antes de confirmar.");
+  const datos = leerPaso1();
+  if (datos === null) {
+    // Si alguien borró la clave, no hay nada que confirmar
+    mostrarFase(1);
+    estado.textContent = "Faltan los datos del paso 1: vuelve a empezar.";
     return;
   }
 
-  cuerpoResumen.replaceChildren();
+  const modulos = modulosSeleccionados();
 
-  var lineas = [
-    "Nombre: " + datos1.nombre,
-    "DNI: " + datos1.dni,
-    "Módulos: " + modulos.join(", ")
-  ];
+  textoResumen.textContent =
+    "Nombre: " + datos.nombre + "\n" +
+    "DNI: " + datos.dni + "\n" +
+    "Módulos: " + (modulos.length === 0 ? "(ninguno)" : modulos.join(", "));
 
-  for (var i = 0; i < lineas.length; i++) {
-    var parrafo = document.createElement("p");
-    parrafo.textContent = lineas[i];
-    cuerpoResumen.appendChild(parrafo);
-  }
-
-  // Se borran las tres claves para que un F5 no restaure nada
+  // Terminada la matrícula, sessionStorage deja de tener sentido
   sessionStorage.removeItem(CLAVE_PASO1);
-  sessionStorage.removeItem(CLAVE_PASO2);
   sessionStorage.removeItem(CLAVE_FASE);
 
-  paso1.hidden = true;
-  paso2.hidden = true;
-  resumenFinal.hidden = false;
-  visorMatricula.textContent = "";
-}
+  mostrarFase("resumen");
+  estado.textContent = "Matrícula confirmada y sessionStorage vaciado.";
+});
 
-document.getElementById("btnSiguiente").addEventListener("click", irAlPaso2);
-document.getElementById("btnAtras").addEventListener("click", volverAlPaso1);
-document.getElementById("btnConfirmar").addEventListener("click", confirmarMatricula);
+document.getElementById("btn-otra").addEventListener("click", function () {
+  fase1.reset();
+  fase2.reset();
+  mostrarFase(1);
+  estado.textContent = "Formulario reiniciado.";
+});
 
-// Cada cambio en las casillas se guarda para sobrevivir a un F5
-var casillas = document.querySelectorAll('input[name="modulo"]');
-for (var i = 0; i < casillas.length; i++) {
-  casillas[i].addEventListener("change", guardarPaso2);
-}
-
-// Al cargar: si hay fase guardada, se restaura esa fase con sus datos
-var fase = sessionStorage.getItem(CLAVE_FASE);
-var datos1 = leerJSON(CLAVE_PASO1);
-
-if (fase === "2" && datos1 !== null) {
-  var datos2 = leerJSON(CLAVE_PASO2);
-  rellenarPaso1(datos1);
-  if (datos2 !== null && Array.isArray(datos2.modulos)) {
-    marcarModulos(datos2.modulos);
-  }
-  mostrarPaso(2);
-} else if (fase === "1" && datos1 !== null) {
-  rellenarPaso1(datos1);
-  mostrarPaso(1);
+// Arranque: si había datos a medias, se restaura la fase 2
+const guardado = leerPaso1();
+if (guardado === null) {
+  mostrarFase(1);
 } else {
-  mostrarPaso(1);
+  campoNombre.value = guardado.nombre;
+  campoDni.value = guardado.dni;
+  mostrarFase(2);
+  estado.textContent = "Datos recuperados de sessionStorage: sigues en el paso 2.";
 }
-

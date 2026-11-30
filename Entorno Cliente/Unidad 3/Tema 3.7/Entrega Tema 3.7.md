@@ -1,215 +1,139 @@
 ## Cómo está organizado
 
-Una sola página `index.html` con las seis actividades en secciones, una hoja de
-estilos y un archivo JavaScript por actividad. La biblioteca de cookies va
-aparte porque el enunciado la pide con ese nombre exacto.
+Cada actividad va en su propia página y el `index.html` hace de índice. No caben
+todas en un documento único: la 3.7.2 es una copia de la 3.5.1 con persistencia,
+la 3.7.4 necesita abrirse en dos pestañas para probarse y la 3.7.5 muestra un
+banner fijo que taparía el resto de actividades.
 
 ```
-index.html
-utilidades-cookies.js   3.7.1
+index.html                     índice
+actividad-1-cookies.html       js/utilidades-cookies.js
+actividad-2-pacientes.html     js/pacientes.js
+actividad-3-tareas.html        js/tareas.js
+actividad-4-carrito.html       js/carrito.js
+actividad-5-cookies-rgpd.html  js/rgpd.js
+actividad-6-matricula.html     js/matricula.js
 css/estilos.css
-js/cookies.js           3.7.1
-js/pacientes.js         3.7.2
-js/tareas.js            3.7.3
-js/carrito.js           3.7.4
-js/banner.js            3.7.5
-js/matricula.js         3.7.6
-capturas/
 ```
 
-Para que las cookies funcionen hay que abrir la página desde un servidor, no con
-doble clic. En `file://` Chrome ignora algunas cookies. Basta con
-`python -m http.server` dentro de la carpeta o con el Apache de XAMPP.
+## 3.7.1 · Biblioteca de cookies
 
-## La teoría, en corto
-
-HTTP no guarda estado entre peticiones. Si el servidor no recibe nada, no sabe
-quién eres ni qué hiciste en la página anterior. Para eso existen las cookies y
-el Web Storage: son memoria que vive en el navegador.
-
-Una cookie se escribe asignando a `document.cookie`. Parece una variable, pero
-funciona como un setter: cada asignación añade o actualiza una clave, no borra
-las demás. Los atributos van detrás del valor, separados por `;`:
+Las tres funciones tienen la firma del enunciado. `setCookie()` codifica el valor
+con `encodeURIComponent()` y pasa los días a segundos para `max-age`:
 
 ```js
-document.cookie = "preferenciaTema=oscuro; max-age=86400; path=/; SameSite=Lax";
+const segundos = diasExpiracion * 24 * 60 * 60;
+document.cookie = nombre + "=" + encodeURIComponent(valor) +
+  "; max-age=" + segundos + "; path=/";
 ```
 
-`max-age` cuenta segundos y es la forma recomendada hoy. `expires` hace lo mismo
-con una fecha GMT. `path=/` permite que la cookie viaje por todo el sitio; sin
-él se queda en la carpeta del documento. `SameSite=Lax` evita que otro sitio
-lance peticiones con tu cookie; `Strict` es más restrictivo y `None` exige
-`Secure`.
+`getCookie()` no puede hacer un `split("=")` a lo bruto, porque el valor también
+puede llevar `=`. Por eso busca la clave con su signo igual y corta desde ahí.
+Además compara con `indexOf(...) === 0` para no confundir `tema` con
+`temaFondo`.
 
-Para borrar no hay un `remove()`. Se vuelve a escribir la misma clave con
-`max-age=0`, y el `path` tiene que coincidir con el de creación:
+`deleteCookie()` no tiene un método propio en el navegador: se vuelve a escribir
+la cookie con `max-age=0`.
 
-```js
-document.cookie = "preferenciaTema=; max-age=0; path=/";
-```
+La página trae la clave `alumnoActual` puesta por defecto y botones para guardar,
+leer, borrar y ver la cadena cruda.
 
-Leer es más incómodo de lo que parece. `document.cookie` devuelve una sola
-cadena con todos los pares visibles, sin atributos:
+![Guardar, leer y listar la cookie alumnoActual](capturas/371-cookies.png)
 
-```
-"alumnoActual=Javier%20Jim%C3%A9nez; preferenciaTema=oscuro"
-```
+En la captura se ve que el valor con espacios y acentos se guarda como
+`Javier%20Jim%C3%A9nez%20Alonso` y `getCookie()` lo devuelve otra vez con
+`decodeURIComponent()`.
 
-Por eso hay que recorrerla y decodificar cada valor. Una cookie `HttpOnly` no
-aparece aquí: solo la ve el servidor.
+## 3.7.2 · Pacientes persistentes
 
-El Web Storage tiene dos almacenes con los mismos métodos. `localStorage` no
-caduca y se comparte entre pestañas del mismo origen; `sessionStorage` muere al
-cerrar la pestaña y cada pestaña tiene el suyo. Los dos guardan solo cadenas,
-así que un objeto hay que pasarlo por `JSON.stringify()` al guardar y por
-`JSON.parse()` al leer. Si se guarda el objeto directamente, queda
-`"[object Object]"`.
+Es la 3.5.1 otra vez, pero la tabla ya no vive solo en el DOM: la fuente de la
+verdad es un array de objetos guardado en `localStorage` bajo `pacientes_dwec`.
 
-`localStorage` no avisa a la pestaña que escribe, pero sí a las demás: el evento
-`storage` se dispara en las pestañas hermanas del mismo origen. Es lo que usé en
-el carrito.
+- Al arrancar, `cargarPacientes()` hace `JSON.parse()` y pinta la tabla.
+- Al guardar, `guardarPacientes()` hace `JSON.stringify()` y repinta.
+- `JSON.parse()` va dentro de un `try/catch` porque la clave se puede editar a
+  mano desde las herramientas del navegador y dejar un JSON roto.
 
-| | Cookies | localStorage | sessionStorage |
-|---|---|---|---|
-| Capacidad | unos 4 KB | varios MB | varios MB |
-| Caducidad | configurable o sesión | no caduca | al cerrar la pestaña |
-| Viaja al servidor | en cada petición | no | no |
-| Alcance | dominio y path | origen | pestaña |
+Elegí `localStorage` y no `sessionStorage` porque las citas deben sobrevivir al
+cierre del navegador. `sessionStorage` se borraría al cerrar la pestaña.
 
-## Actividad 3.7.1 · Biblioteca de cookies
+![La tabla reconstruida después de recargar](capturas/372-pacientes.png)
 
-Las tres funciones están en `utilidades-cookies.js`. `setCookie()` codifica el
-valor con `encodeURIComponent()` y calcula `max-age` en segundos:
+## 3.7.3 · Lista de tareas de clase
 
-```js
-function setCookie(nombre, valor, diasExpiracion, ruta) {
-  var valorCodificado = encodeURIComponent(valor);
-  var segundos = diasExpiracion * 24 * 60 * 60;
-  var rutaFinal = ruta || "/";
-  document.cookie = nombre + "=" + valorCodificado +
-    "; max-age=" + segundos + "; path=" + rutaFinal;
-}
-```
+Se guarda un array de cadenas, no el HTML de la lista. Guardar el HTML sería
+frágil: cualquier cambio de diseño rompería lo almacenado. Al recargar se
+reconstruye con `createElement` y `textContent`.
 
-`getCookie()` parte la cadena por `;` y compara con `indexOf(...) === 0`. Esa
-comparación importa: si buscara `alumno=` a secas, también encontraría
-`otroAlumno=`. Al devolver, aplica `decodeURIComponent()`. Si no está, devuelve
-`null`, no una cadena vacía: así se distingue "no existe" de "existe vacía".
+El botón **Limpiar todo** hace dos cosas separadas: `localStorage.removeItem()`
+para borrar el dato y `replaceChildren()` sin argumentos para vaciar el DOM.
 
-`deleteCookie()` repite el nombre con `max-age=0` y el mismo `path`.
+![Las tareas recuperadas tras recargar](capturas/373-tareas.png)
 
-La página tiene un formulario con nombre, valor y días, y tres botones. Debajo
-se imprime `document.cookie` tal cual para ver que los atributos no aparecen.
+## 3.7.4 · Carrito reactivo entre pestañas
 
-![Biblioteca de cookies después de guardar y leer](capturas/37-1-cookies.png)
+El carrito es un array de líneas con `id`, `nombre`, `precio` y `cantidad`. Al
+añadir un producto que ya está, se suma una unidad en lugar de repetir la fila.
 
-## Actividad 3.7.2 · Pacientes con localStorage
-
-La actividad 3.5.1 era una tabla de pacientes con un `<dialog>` para dar de
-alta. Aquí se le añade persistencia. Elegí `localStorage` y no `sessionStorage`
-porque las citas tienen que seguir ahí al cerrar el navegador; con
-`sessionStorage` se perderían al cerrar la pestaña.
-
-El array se guarda entero en la clave `pacientes_clinica`. Al añadir un paciente
-se calcula el ID como el máximo actual más uno, para que no se repita al borrar
-filas. La tabla se reconstruye desde cero con `replaceChildren()` y
-`createElement()`, sin `innerHTML`, porque el nombre lo escribe el usuario.
-
-![Tabla de pacientes tras recargar](capturas/37-2-pacientes.png)
-
-La notificación usa la `Notification` API. Si el navegador no la soporta o el
-usuario deniega el permiso, el aviso queda en el visor de la página y no se
-rompe nada.
-
-## Actividad 3.7.3 · Lista de tareas
-
-El array de cadenas se guarda con `JSON.stringify()` en `tareas_clase`. Al
-cargar se hace el camino inverso:
-
-```js
-var datos = JSON.parse(crudo);
-if (Array.isArray(datos)) {
-  return datos;
-}
-```
-
-El `try/catch` y la comprobación con `Array.isArray()` están porque
-`localStorage` es texto que el usuario puede editar. Si alguien deja ahí un JSON
-roto, la página no debe quedarse en blanco: se trata como lista vacía.
-
-Cada tarea se pinta con `createElement()` y `textContent`. Si se usara
-`innerHTML`, una tarea con `<img onerror=...>` se ejecutaría. Es el mismo
-problema de XSS de la actividad 3.4.3.
-
-El botón Limpiar Todo hace `removeItem()` y `replaceChildren()`, y la lista
-vuelve al estado vacío con un `<li>` que lo dice.
-
-![Lista reconstruida desde localStorage](capturas/37-3-tareas.png)
-
-## Actividad 3.7.4 · Carrito entre pestañas
-
-El catálogo es fijo: tres productos con id, nombre y precio. El carrito se
-guarda en `carrito_tienda` como array de copias, no de referencias al catálogo.
-Los totales se recalculan cada vez que se pinta.
-
-Lo interesante es el evento:
+La parte que pide el enunciado es el evento `storage`:
 
 ```js
 window.addEventListener("storage", function (evento) {
-  if (evento.key === "carrito_tienda" || evento.key === null) {
-    pintarCarrito();
-  }
+  if (evento.key !== CLAVE_CARRITO && evento.key !== null) return;
+  carrito = cargarCarrito();
+  pintarCarrito();
 });
 ```
 
-Ese evento no salta en la pestaña que hace el cambio, solo en las demás. Por eso
-se puede añadir un producto en una pestaña y ver cómo la otra actualiza la tabla
-y el importe sin recargar. `evento.key === null` cubre el caso de `clear()`.
+Ese evento no se dispara en la pestaña que hace el cambio, solo en las demás.
+Por eso `pintarCarrito()` se llama a mano después de guardar. El `key === null`
+cubre el caso de `localStorage.clear()`, que llega con la clave a `null`.
 
-![Carrito con dos artículos](capturas/37-4-carrito.png)
+![La segunda pestaña sincronizada sin recargar](capturas/374-carrito.png)
 
-Lo probé con dos pestañas abiertas en el mismo origen: al añadir en la segunda,
-la primera pasó de un artículo a dos y mostró el aviso de cambio recibido.
+En la prueba abrí dos pestañas, añadí tres unidades en la primera y la segunda
+pasó a mostrar `3 artículo(s) · Total: 33.90 €` sin tocarla.
 
-## Actividad 3.7.5 · Banner de consentimiento
+## 3.7.5 · Banner de consentimiento RGPD
 
-La cookie `rgpd_consentimiento` guarda `aceptado` o `rechazado`. Al cargar, el
-script la busca: si existe, oculta el banner; si no, lo muestra.
+La cookie `rgpd_consentimiento` es la única fuente de verdad y se escribe a mano,
+sin `CookieStore`, porque el enunciado pide los atributos clásicos:
 
-Al aceptar se escribe con 30 días y `SameSite=Lax`. Al rechazar se escribe sin
-`max-age`, así que es una cookie de sesión y desaparece al cerrar el navegador.
-El botón Restablecer la borra con `max-age=0` y vuelve a enseñar el banner.
+- **Aceptar todas**: `max-age=2592000` (30 días) y `SameSite=Lax`.
+- **Rechazar**: sin `max-age`, así que es una cookie de sesión y desaparece al
+  cerrar el navegador.
+- **Restablecer**: `max-age=0` y el banner vuelve a mostrarse.
 
-Aquí no usé `setCookie()` porque esa función no añade `SameSite` y el enunciado
-lo pide de forma expresa. La cookie se escribe directamente en `banner.js`.
+Al cargar se comprueba la cookie: si existe con cualquier valor, el banner lleva
+la clase `oculto`.
 
-![Banner visible tras restablecer el consentimiento](capturas/37-5-banner.png)
+![El banner antes de decidir](capturas/375-banner.png)
 
-## Actividad 3.7.6 · Matrícula en dos pasos
+## 3.7.6 · Asistente de matrícula
 
-Cada paso se guarda en `sessionStorage` como JSON. Además hay una clave
-`matricula_fase` con `"1"` o `"2"` que dice por dónde iba el usuario.
+Dos fases dentro de la misma página. La primera guarda `{ nombre, dni }` en
+`sessionStorage` bajo `matricula_paso1` con `JSON.stringify()`. La segunda
+recupera esos datos y, al confirmar, pinta el resumen y vacía la clave con
+`removeItem()`.
 
-Al pulsar Siguiente se validan nombre y DNI, se guarda el paso 1 y se pasa al 2.
-Cada cambio en las casillas guarda la selección, de modo que un F5 a mitad del
-paso 2 no pierde nada. Atrás vuelve al paso 1 con los datos rellenados.
+Para que un F5 a mitad del proceso no reinicie el asistente guardo también en
+qué fase estaba (`matricula_fase`). Al cargar, si existe `matricula_paso1`, se
+rellenan los campos y se muestra directamente la fase 2.
 
-Al confirmar se recuperan los dos pasos, se pinta el resumen y se borran las tres
-claves. Así, recargar después de confirmar no restaura una matrícula ya enviada.
+![La fase 2 después de recargar, con los datos recuperados](capturas/376-matricula-fase2.png)
 
-![Paso 2 con dos módulos marcados](capturas/37-6-matricula.png)
+![Resumen final y sessionStorage vacío](capturas/376-matricula-resumen.png)
 
 ## Comprobaciones
 
-- La página se sirve con `python -m http.server` y no deja ningún error en la
-  consola del navegador.
-- 3.7.1: guardar, leer y borrar dejan el valor correcto y `document.cookie`
-  refleja los cambios.
-- 3.7.2: los pacientes siguen en la tabla después de recargar.
-- 3.7.3: las tareas se reconstruyen tras un F5 y Limpiar Todo deja solo el aviso
-  de lista vacía.
-- 3.7.4: con dos pestañas abiertas, añadir en una actualiza la otra sin recargar.
-- 3.7.5: aceptar oculta el banner 30 días; rechazar lo oculta hasta cerrar el
-  navegador; restablecer lo vuelve a mostrar.
-- 3.7.6: recargar en el paso 2 mantiene los módulos marcados; Atrás conserva los
-  datos; confirmar vacía `sessionStorage`.
+- 3.7.1: guardar deja `alumnoActual=...` en `document.cookie`; borrar la quita.
+- 3.7.2: tras recargar, el paciente sigue en la tabla y el estado dice cuántos se
+  recuperaron.
+- 3.7.3: dos tareas añadidas siguen ahí después de recargar; Limpiar todo deja
+  la lista y el `localStorage` vacíos.
+- 3.7.4: la segunda pestaña actualiza tabla y total sin recargar.
+- 3.7.5: aceptar crea la cookie de 30 días; al recargar el banner no aparece;
+  restablecer la borra y el banner vuelve.
+- 3.7.6: al recargar en la fase 2 se recuperan nombre y DNI; confirmar vacía
+  `sessionStorage`.
+- La consola de las seis páginas no muestra errores.

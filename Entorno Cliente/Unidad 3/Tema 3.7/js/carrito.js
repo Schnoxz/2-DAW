@@ -1,196 +1,154 @@
-// js/carrito.js
-// Actividad 3.7.4 · Carrito reactivo entre pestañas.
-// El carrito vive en localStorage y el evento storage avisa a las demás
-// pestañas del mismo origen cuando cambia.
+// Actividad 3.7.4 - Carrito de compras sincronizado entre pestañas.
+// El carrito se guarda como array de líneas { id, nombre, precio, cantidad }.
 
-var CLAVE_CARRITO = "carrito_tienda";
+const CLAVE_CARRITO = "carrito_tienda";
 
-// Catálogo fijo de la tienda de componentes del departamento
-var PRODUCTOS = [
+const catalogo = document.getElementById("catalogo");
+const cuerpoCarrito = document.getElementById("cuerpo-carrito");
+const resumen = document.getElementById("resumen");
+const estado = document.getElementById("estado");
+
+// Productos fijos de la tienda del departamento
+const PRODUCTOS = [
   { id: 101, nombre: "Cable Cat 6A", precio: 4.5 },
-  { id: 102, nombre: "Switch 8 puertos", precio: 29.9 },
-  { id: 103, nombre: "Roseta RJ45", precio: 6.25 }
+  { id: 102, nombre: "Switch 8 puertos", precio: 24.9 },
+  { id: 103, nombre: "Latiguillo RJ45 2 m", precio: 1.2 },
+  { id: 104, nombre: "Roseta doble", precio: 3.75 }
 ];
 
-var cuerpoCarrito = document.getElementById("cuerpoCarrito");
-var totalArticulos = document.getElementById("totalArticulos");
-var totalImporte = document.getElementById("totalImporte");
-var visorCarrito = document.getElementById("visorCarrito");
+// carrito en memoria
+let carrito = [];
 
-// leerCarrito()
-// Devuelve el array de productos guardado. Si no hay nada válido, un array vacío.
-function leerCarrito() {
-  var crudo = localStorage.getItem(CLAVE_CARRITO);
+// cargarCarrito()
+// Devuelve el array guardado en localStorage, o [] si no existe o está roto.
+function cargarCarrito() {
+  const crudo = localStorage.getItem(CLAVE_CARRITO);
   if (crudo === null) {
     return [];
   }
 
   try {
-    var datos = JSON.parse(crudo);
-    return Array.isArray(datos) ? datos : [];
+    return JSON.parse(crudo);
   } catch (error) {
-    console.error("El carrito guardado no es un JSON válido:", error);
+    console.error("El carrito guardado no es JSON válido:", error);
     return [];
   }
 }
 
-// guardarCarrito($carrito)
-// Serializa el array completo en localStorage.
-// No devuelve nada.
-function guardarCarrito(carrito) {
+// guardarCarrito()
+// Serializa y escribe el carrito. No devuelve nada.
+function guardarCarrito() {
   localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
 }
 
+// crearCelda(texto)
+// Devuelve un <td> con el texto dentro.
+function crearCelda(texto) {
+  const celda = document.createElement("td");
+  celda.textContent = texto;
+  return celda;
+}
+
+// montarCatalogo()
+// Pinta una fila por producto con su botón de añadir.
+// No devuelve nada.
+function montarCatalogo() {
+  catalogo.replaceChildren();
+
+  for (const producto of PRODUCTOS) {
+    const item = document.createElement("li");
+
+    const nombre = document.createElement("span");
+    nombre.textContent = producto.nombre + " · " + producto.precio.toFixed(2) + " €";
+
+    const boton = document.createElement("button");
+    boton.textContent = "Añadir";
+    boton.dataset.id = producto.id;
+    boton.className = "pequeno";
+    boton.addEventListener("click", function () {
+      anadirProducto(producto);
+    });
+
+    item.append(nombre, boton);
+    catalogo.append(item);
+  }
+}
+
+// anadirProducto(producto)
+// Suma una unidad al carrito (o crea la línea) y guarda.
+// No devuelve nada.
+function anadirProducto(producto) {
+  let linea = carrito.find(function (l) {
+    return l.id === producto.id;
+  });
+
+  if (linea === undefined) {
+    // No estaba: se crea la línea con cantidad 1
+    carrito.push({
+      id: producto.id,
+      nombre: producto.nombre,
+      precio: producto.precio,
+      cantidad: 1
+    });
+  } else {
+    linea.cantidad++;
+  }
+
+  guardarCarrito();
+  pintarCarrito();
+  estado.textContent = producto.nombre + " añadido al carrito.";
+}
+
 // pintarCarrito()
-// Reconstruye la tabla y los totales a partir de localStorage.
+// Reconstruye la tabla, el resumen y avisa si está vacío.
 // No devuelve nada.
 function pintarCarrito() {
-  var carrito = leerCarrito();
   cuerpoCarrito.replaceChildren();
 
-  if (carrito.length === 0) {
-    var filaVacia = document.createElement("tr");
-    var celdaVacia = document.createElement("td");
-    celdaVacia.colSpan = 3;
-    celdaVacia.className = "vacio";
-    celdaVacia.textContent = "El carrito está vacío.";
-    filaVacia.appendChild(celdaVacia);
-    cuerpoCarrito.appendChild(filaVacia);
-  } else {
-    for (var i = 0; i < carrito.length; i++) {
-      var producto = carrito[i];
+  let total = 0;
+  let articulos = 0;
 
-      var fila = document.createElement("tr");
+  for (const linea of carrito) {
+    const subtotal = linea.precio * linea.cantidad;
+    total += subtotal;
+    articulos += linea.cantidad;
 
-      var celdaNombre = document.createElement("td");
-      celdaNombre.textContent = producto.nombre;
-
-      var celdaPrecio = document.createElement("td");
-      celdaPrecio.className = "numero";
-      celdaPrecio.textContent = producto.precio.toFixed(2) + " €";
-
-      var celdaAccion = document.createElement("td");
-      var boton = document.createElement("button");
-      boton.className = "peligro";
-      boton.textContent = "Quitar";
-      boton.dataset.indice = i;
-      celdaAccion.appendChild(boton);
-
-      fila.appendChild(celdaNombre);
-      fila.appendChild(celdaPrecio);
-      fila.appendChild(celdaAccion);
-      cuerpoCarrito.appendChild(fila);
-    }
+    const fila = document.createElement("tr");
+    fila.append(
+      crearCelda(linea.nombre),
+      crearCelda(linea.precio.toFixed(2) + " €"),
+      crearCelda(String(linea.cantidad)),
+      crearCelda(subtotal.toFixed(2) + " €")
+    );
+    cuerpoCarrito.append(fila);
   }
 
-  totalArticulos.textContent = carrito.length;
-  totalImporte.textContent = calcularTotal(carrito).toFixed(2) + " €";
+  resumen.textContent = articulos === 0
+    ? "El carrito está vacío."
+    : articulos + " artículo(s) · Total: " + total.toFixed(2) + " €";
 }
 
-// calcularTotal($carrito)
-// Suma los precios y devuelve el importe sin formatear.
-function calcularTotal(carrito) {
-  var total = 0;
-  for (var i = 0; i < carrito.length; i++) {
-    total = total + carrito[i].precio;
-  }
-  return total;
-}
+document.getElementById("btn-vaciar").addEventListener("click", function () {
+  carrito = [];
+  localStorage.removeItem(CLAVE_CARRITO);
+  pintarCarrito();
+  estado.textContent = "Carrito vaciado en esta pestaña.";
+});
 
-// anadirProducto($id)
-// Busca el producto en el catálogo, lo copia al carrito y guarda.
-// No devuelve nada.
-function anadirProducto(id) {
-  var producto = null;
-
-  for (var i = 0; i < PRODUCTOS.length; i++) {
-    if (PRODUCTOS[i].id === id) {
-      producto = PRODUCTOS[i];
-    }
-  }
-
-  if (producto === null) {
+// El evento storage solo llega a las DEMÁS pestañas del mismo origen.
+// Aquí se recarga el array y se repinta para que las dos vistas coincidan.
+window.addEventListener("storage", function (evento) {
+  if (evento.key !== CLAVE_CARRITO && evento.key !== null) {
     return;
   }
 
-  var carrito = leerCarrito();
-  // Se guarda una copia, no la referencia al objeto del catálogo
-  carrito.push({
-    id: producto.id,
-    nombre: producto.nombre,
-    precio: producto.precio
-  });
-  guardarCarrito(carrito);
-  visorCarrito.textContent = 'Añadido "' + producto.nombre + '".';
+  carrito = cargarCarrito();
   pintarCarrito();
-}
-
-// quitarProducto($indice)
-// Elimina la posición indicada con splice y vuelve a guardar.
-// No devuelve nada.
-function quitarProducto(indice) {
-  var carrito = leerCarrito();
-  carrito.splice(indice, 1);
-  guardarCarrito(carrito);
-  visorCarrito.textContent = "Producto quitado del carrito.";
-  pintarCarrito();
-}
-
-// vaciarCarrito()
-// Borra la clave entera de localStorage.
-// No devuelve nada.
-function vaciarCarrito() {
-  localStorage.removeItem(CLAVE_CARRITO);
-  visorCarrito.textContent = "Carrito vaciado.";
-  pintarCarrito();
-}
-
-// Los botones del catálogo se generan aquí para no repetir HTML
-var catalogo = document.getElementById("catalogo");
-for (var i = 0; i < PRODUCTOS.length; i++) {
-  var producto = PRODUCTOS[i];
-
-  var tarjeta = document.createElement("div");
-  tarjeta.className = "campo";
-
-  var nombre = document.createElement("strong");
-  nombre.textContent = producto.nombre + " · " + producto.precio.toFixed(2) + " €";
-
-  var boton = document.createElement("button");
-  boton.textContent = "Añadir al carrito";
-  boton.dataset.id = producto.id;
-  boton.style.marginTop = "8px";
-  boton.style.display = "block";
-
-  tarjeta.appendChild(nombre);
-  tarjeta.appendChild(boton);
-  catalogo.appendChild(tarjeta);
-}
-
-// Delegación: un solo listener para todos los botones del catálogo
-catalogo.addEventListener("click", function (evento) {
-  if (evento.target.tagName === "BUTTON") {
-    anadirProducto(parseInt(evento.target.dataset.id, 10));
-  }
+  estado.textContent = "Carrito sincronizado desde otra pestaña.";
 });
 
-// Delegación para los botones Quitar de la tabla
-cuerpoCarrito.addEventListener("click", function (evento) {
-  if (evento.target.tagName === "BUTTON") {
-    quitarProducto(parseInt(evento.target.dataset.indice, 10));
-  }
-});
-
-document.getElementById("btnVaciarCarrito").addEventListener("click", vaciarCarrito);
-
-// El evento storage solo salta en las OTRAS pestañas, no en la que escribe.
-// Por eso su función es repintar aquí cuando el cambio viene de fuera.
-window.addEventListener("storage", function (evento) {
-  if (evento.key === CLAVE_CARRITO || evento.key === null) {
-    visorCarrito.textContent = "Cambio recibido desde otra pestaña.";
-    pintarCarrito();
-  }
-});
-
-// Al cargar, se pinta lo que ya hubiera
+// Arranque
+carrito = cargarCarrito();
+montarCatalogo();
 pintarCarrito();
+estado.textContent = "Carrito cargado con " + carrito.length + " línea(s).";

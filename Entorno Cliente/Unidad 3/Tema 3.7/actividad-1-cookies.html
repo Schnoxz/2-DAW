@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.7.1 · Biblioteca de cookies</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-actividad">
+    <p class="volver"><a href="index.html">&larr; Volver al índice</a></p>
+
+    <header>
+        <h1>Actividad 3.7.1 · Biblioteca de cookies</h1>
+        <p class="subtitulo">
+            Tres funciones canónicas sobre <code>document.cookie</code>, probadas con la
+            clave <code>alumnoActual</code>.
+        </p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Probar las funciones</h2>
+
+            <div class="rejilla-campos">
+                <div class="campo">
+                    <label for="clave">Clave</label>
+                    <input type="text" id="clave" value="alumnoActual">
+                </div>
+                <div class="campo">
+                    <label for="valor">Valor</label>
+                    <input type="text" id="valor" value="Javier Jiménez Alonso">
+                </div>
+                <div class="campo">
+                    <label for="dias">Días de expiración</label>
+                    <input type="number" id="dias" value="7" min="1">
+                </div>
+            </div>
+
+            <div class="botones-accion">
+                <button id="btn-guardar">Guardar cookie</button>
+                <button id="btn-leer" class="secundario">Leer cookie</button>
+                <button id="btn-borrar" class="peligro">Borrar cookie</button>
+                <button id="btn-todas" class="secundario">Ver document.cookie</button>
+            </div>
+
+            <h3>Resultado</h3>
+            <pre id="salida" class="consola"></pre>
+        </section>
+
+        <section class="panel">
+            <h2>Cookies visibles en este origen</h2>
+            <p>
+                Aquí se ve la cadena cruda que devuelve el navegador. No incluye
+                <code>max-age</code>, <code>path</code> ni <code>Secure</code>: esos
+                atributos se envían al servidor, pero no se leen desde JavaScript.
+            </p>
+            <pre id="cookies-visibles" class="consola"></pre>
+        </section>
+    </main>
+
+    <script src="js/utilidades-cookies.js"></script>
+    <script src="js/cookies.js"></script>
+</body>
+</html>

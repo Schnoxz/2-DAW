@@ -1,0 +1,198 @@
+/* Hoja de estilos del tema 3.5.
+   Mismo formato que el resto de la unidad y lo propio del <dialog>:
+   el fondo oscurecido (::backdrop) y el recuadro del formulario. */
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 30px 20px;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+header,
+main {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 4px;
+  font-size: 1.6rem;
+}
+
+.subtitulo {
+  margin-top: 0;
+  color: #94a3b8;
+}
+
+.panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  margin-top: 0;
+  color: #38bdf8;
+  font-size: 1.2rem;
+}
+
+p {
+  line-height: 1.55;
+}
+
+code {
+  background: #0f172a;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: Consolas, "Courier New", monospace;
+  color: #7dd3fc;
+}
+
+.botones-accion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 16px;
+  background-color: #0284c7;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0369a1;
+}
+
+button.secundario {
+  background-color: #7c3aed;
+}
+
+button.secundario:hover {
+  background-color: #6d28d9;
+}
+
+/* Tabla de pacientes */
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: #020617;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #334155;
+}
+
+th {
+  background: #0f172a;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+tbody tr:hover {
+  background: #0f172a;
+}
+
+/* Visor de mensajes */
+.visor {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: #020617;
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  line-height: 1.6;
+  min-height: 1em;
+}
+
+/* El diálogo nativo */
+dialog {
+  width: min(460px, 90vw);
+  padding: 0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+/* ::backdrop es la capa que el navegador pone detrás del modal */
+dialog::backdrop {
+  background: rgba(2, 6, 23, 0.75);
+}
+
+dialog article {
+  padding: 22px;
+}
+
+.cabecera-modal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.cabecera-modal h2 {
+  margin: 0;
+}
+
+#btn-cerrar-x {
+  padding: 0 10px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+#btn-cerrar-x:hover {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Campos del formulario */
+.campo {
+  margin-top: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  background: #020617;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* En pantallas estrechas la tabla no cabe y se desplaza en horizontal */
+@media (max-width: 640px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

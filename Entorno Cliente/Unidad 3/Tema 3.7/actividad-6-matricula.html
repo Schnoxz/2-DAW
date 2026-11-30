@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.7.6 · Asistente de matrícula</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-actividad">
+    <p class="volver"><a href="index.html">&larr; Volver al índice</a></p>
+
+    <header>
+        <h1>Actividad 3.7.6 · Asistente de matrícula multipaso</h1>
+        <p class="subtitulo">
+            Dos fases con <code>sessionStorage</code>. Si recargas a mitad, el asistente
+            recupera lo que llevabas hecho.
+        </p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Matrícula DWEC</h2>
+
+            <!-- Fase 1 -->
+            <form id="fase-1">
+                <p class="paso">Paso 1 de 2 · Datos personales</p>
+
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="campo">
+                    <label for="dni">DNI</label>
+                    <input type="text" id="dni" name="dni" required maxlength="9" placeholder="12345678Z">
+                </div>
+
+                <div class="botones-accion">
+                    <button type="submit">Siguiente</button>
+                </div>
+            </form>
+
+            <!-- Fase 2 -->
+            <form id="fase-2" class="oculto">
+                <p class="paso">Paso 2 de 2 · Módulos solicitados</p>
+
+                <fieldset class="campo">
+                    <legend>Módulos</legend>
+                    <label class="casilla"><input type="checkbox" name="modulos" value="DWEC"> DWEC</label>
+                    <label class="casilla"><input type="checkbox" name="modulos" value="DWES"> DWES</label>
+                    <label class="casilla"><input type="checkbox" name="modulos" value="DIW"> DIW</label>
+                    <label class="casilla"><input type="checkbox" name="modulos" value="DASP"> Despliegue</label>
+                    <label class="casilla"><input type="checkbox" name="modulos" value="IPE2"> IPE II</label>
+                </fieldset>
+
+                <div class="botones-accion">
+                    <button type="button" id="btn-atras" class="secundario">Atrás</button>
+                    <button type="submit">Confirmar matrícula</button>
+                </div>
+            </form>
+
+            <!-- Resumen final -->
+            <div id="resumen" class="oculto">
+                <p class="paso">Matrícula confirmada</p>
+                <pre id="texto-resumen" class="consola"></pre>
+                <div class="botones-accion">
+                    <button type="button" id="btn-otra">Hacer otra matrícula</button>
+                </div>
+            </div>
+
+            <p id="estado" class="visor" role="status"></p>
+        </section>
+    </main>
+
+    <script src="js/matricula.js"></script>
+</body>
+</html>
