@@ -1,30 +1,134 @@
-/* Estilos propios del proyecto. Bootstrap ya trae la mayor parte del diseño. */
+/* Estilos propios de la Librería Kursaal.
+   Bootstrap trae la rejilla y las utilidades de espaciado; aquí solo se
+   completan los detalles que no cubre. */
+
+/* Cómo se reparte el espaciado en el proyecto:
+   - Los márgenes exteriores se hacen con las utilidades de Bootstrap: m-*
+     (todos), mt-* (arriba), mb-* (abajo), ms-* (izquierda), me-* (derecha),
+     mx-* (horizontal) y my-* (vertical). La escala va de 0 a 5.
+   - La separación entre columnas de una fila se hace con g-* (gutter).
+   - El relleno interior se hace con p-*, py-* o px-*, o con padding en las
+     reglas propias.
+   - En CSS propio, margin separa la caja de lo que tiene al lado y padding
+     separa el contenido del borde de la caja. */
 
 body {
   font-family: Arial, sans-serif;
   background-color: #f8f5ef;
 }
 
-/* Barra de navegación y pie */
+/* La barra y el pie comparten el mismo azul oscuro para cerrar la página. */
 .navbar,
 footer {
   background-color: #2c3e50;
 }
 
-/* Todas las portadas tienen la misma altura */
+/* Todas las portadas tienen la misma altura. height fija la caja y object-fit
+   recorta la imagen sin deformarla. El border-radius solo redondea las
+   esquinas superiores porque la tarjeta ya redondea las inferiores. */
 .portada {
   height: 220px;
   object-fit: cover;
+  border-radius: 0.375rem 0.375rem 0 0;
 }
 
-/* El precio se ve más grande y en otro color */
+/* font-size y font-weight destacan el precio. El margen que lo separa del
+   texto lo ponen las clases mt-2 o mb-1 en el HTML. */
 .precio {
   color: #b5651d;
   font-weight: bold;
   font-size: 18px;
 }
 
-/* Cabecera de la tabla del carrito */
+/* border-collapse junta los bordes de las celdas para que las filas queden
+   pegadas y el pie se lea como un bloque. */
+.tabla-carrito {
+  border-collapse: collapse;
+}
+
+/* caption-side: bottom coloca el texto debajo de la tabla y padding-top lo
+   separa de la última fila. El color y el tamaño lo hacen más discreto. */
+.tabla-carrito caption {
+  caption-side: bottom;
+  padding-top: 0.5rem;
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+/* Fondo de la cabecera de la tabla para que se distinga de las filas. */
 .tabla-carrito th {
   background-color: #e9ecef;
+}
+
+/* vertical-align centra el contenido de las celdas con la altura de la fila. */
+.tabla-carrito td {
+  vertical-align: middle;
+}
+
+/* Los totales del pie de la factura van en negrita para cerrar la tabla. */
+.tabla-carrito tfoot td {
+  font-weight: bold;
+}
+
+/* padding: 2.5rem 0 da aire dentro de la sección: arriba y abajo hay relleno
+   y los lados quedan a 0 porque el .container ya limita el ancho. Se usa
+   padding y no margin para que el espacio forme parte de la sección. */
+.seccion {
+  padding: 2.5rem 0;
+}
+
+/* width y height crean un cuadrado; margin-bottom separa el icono del título
+   que va debajo. display: inline-flex con align-items y justify-content
+   centra el número dentro del cuadro. */
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  font-weight: bold;
+  background-color: #2c3e50;
+  border-radius: 0.5rem;
+}
+
+/* padding: 1.25rem separa el contenido del borde de la caja. border dibuja
+   el borde, border-radius redondea las esquinas y background la distingue
+   del fondo de la página. */
+.sidebar {
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+}
+
+/* padding-bottom separa el texto de la línea inferior y margin-bottom separa
+   el título de la lista. border-bottom es la línea que hace de separador. */
+.sidebar h2 {
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #b5651d;
+}
+
+/* El selector + solo añade margen a partir del segundo elemento de la lista,
+   así el primero queda pegado al título y no se duplica el espacio. */
+.sidebar li + li {
+  margin-top: 0.35rem;
+}
+
+/* Cabecera de la tabla de modalidades de envío: fondo oscuro y letra blanca
+   para que se lea como una tabla de precios. */
+.tabla-envio th {
+  color: #ffffff;
+  background-color: #2c3e50;
+}
+
+/* El plan central del club lleva un borde más grueso para destacar. El
+   tamaño de la tarjeta no cambia porque Bootstrap ya reserva el borde. */
+.plan-destacado {
+  border: 2px solid #2c3e50;
 }

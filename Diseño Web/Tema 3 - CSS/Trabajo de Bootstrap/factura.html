@@ -9,10 +9,21 @@
 </head>
 <body>
 
+  <!-- Plantillas usadas en esta página:
+       Checkout (factura con el resumen del pedido), Blog (columna lateral de
+       ayuda) y Album (tarjetas de libros recomendados). -->
+
+  <!-- Espaciado: my-5 separa el bloque principal de la barra y del pie; g-4
+       separa la factura de la columna lateral; mt-4 separa el botón y las
+       cajas de la columna; mb-4 separa el título de las tarjetas.
+       La rejilla usa col-lg-8 para la factura y col-lg-4 para la ayuda; en
+       móvil la columna lateral pasa debajo. -->
+
   <nav class="navbar navbar-dark">
     <div class="container">
       <a class="navbar-brand" href="index.html">Librería Kursaal</a>
       <div>
+        <!-- me-3 añade margen a la derecha para separar Inicio de Carrito. -->
         <a class="text-white me-3" href="index.html">Inicio</a>
         <a class="text-white" href="carrito.html">Carrito</a>
       </div>
@@ -20,18 +31,160 @@
   </nav>
 
   <main class="container my-5">
-    <div id="caja-factura">
-      <!-- Aquí JavaScript escribe la factura del último pedido -->
+    <div class="row g-4">
+
+      <!-- Plantilla Checkout: la factura reutiliza la tabla y los importes del
+           pedido. Al no haber JavaScript, es un ejemplo estático.
+           g-4 es la separación entre la factura y la columna lateral. -->
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            <h1 class="h3">Factura FAC-2026-184</h1>
+            <p>Fecha: 21/10/2026</p>
+            <p>
+              <strong>Cliente:</strong> Cliente de ejemplo<br>
+              Calle Ancha, 12<br>
+              11201 Algeciras<br>
+              cliente@ejemplo.es
+            </p>
+
+            <div class="table-responsive">
+              <table class="table tabla-carrito">
+                <caption>Detalle de los libros facturados.</caption>
+                <thead>
+                  <tr>
+                    <th>Libro</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Importe</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Don Quijote de la Mancha</td>
+                    <td>2</td>
+                    <td>12,50 €</td>
+                    <td>25,00 €</td>
+                  </tr>
+                  <tr>
+                    <td>Sapiens</td>
+                    <td>1</td>
+                    <td>21,00 €</td>
+                    <td>21,00 €</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3" class="text-end">Subtotal</td>
+                    <td>46,00 €</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" class="text-end">IVA (4 %)</td>
+                    <td>1,84 €</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" class="text-end">Envío</td>
+                    <td>0,00 €</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" class="text-end">Total</td>
+                    <td>47,84 €</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <p class="small text-muted mb-0">Factura de ejemplo con un pedido de
+              dos libros. El envío es gratuito por superar los 30 €.</p>
+          </div>
+        </div>
+
+        <!-- mt-4 separa el botón de la tarjeta de la factura. -->
+        <a href="index.html" class="btn btn-primary mt-4">Volver a la tienda</a>
+      </div>
+
+      <!-- Plantilla Blog: columna lateral con ayuda y entradas recientes.
+           mt-4 separa las cajas laterales entre sí. -->
+      <aside class="col-lg-4">
+        <div class="sidebar">
+          <h2>¿Necesitas ayuda?</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="carrito.html">Volver al carrito</a></li>
+            <li><a href="checkout.html">Cambiar los datos de envío</a></li>
+            <li><a href="index.html">Seguir comprando</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar mt-4">
+          <h2>Entradas recientes</h2>
+          <ul class="list-unstyled mb-0">
+            <li>Cinco novelas para empezar el otoño</li>
+            <li>Cómo elegir un libro de informática</li>
+            <li>Qué leemos en el club este mes</li>
+          </ul>
+        </div>
+
+        <div class="sidebar mt-4">
+          <h2>Contacto</h2>
+          <p class="mb-1">Calle Ancha, 12</p>
+          <p class="mb-1">11201 Algeciras (Cádiz)</p>
+          <p class="mb-0">hola@kursaal.example</p>
+        </div>
+      </aside>
+
     </div>
 
-    <a href="index.html" class="btn btn-primary mt-4">Volver a la tienda</a>
+    <!-- Plantilla Album: tarjetas de libros para seguir comprando.
+         mb-4 separa el título de las tarjetas y g-4 separa las tarjetas. -->
+    <section class="seccion">
+      <h2 class="h3 mb-4">Sigue comprando</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <div class="col">
+          <div class="card h-100">
+            <img src="img/don-quijote.svg" class="card-img-top portada" alt="Portada de Don Quijote de la Mancha">
+            <div class="card-body">
+              <h3 class="h5 card-title">Don Quijote de la Mancha</h3>
+              <p class="text-muted mb-1">Miguel de Cervantes</p>
+              <p class="precio">12,50 €</p>
+              <a href="index.html" class="btn btn-sm btn-outline-dark">Ver en la tienda</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <img src="img/el-hobbit.svg" class="card-img-top portada" alt="Portada de El Hobbit">
+            <div class="card-body">
+              <h3 class="h5 card-title">El Hobbit</h3>
+              <p class="text-muted mb-1">J. R. R. Tolkien</p>
+              <p class="precio">15,90 €</p>
+              <a href="index.html" class="btn btn-sm btn-outline-dark">Ver en la tienda</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <img src="img/sapiens.svg" class="card-img-top portada" alt="Portada de Sapiens">
+            <div class="card-body">
+              <h3 class="h5 card-title">Sapiens</h3>
+              <p class="text-muted mb-1">Yuval Noah Harari</p>
+              <p class="precio">21,00 €</p>
+              <a href="index.html" class="btn btn-sm btn-outline-dark">Ver en la tienda</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
   </main>
 
+  <!-- mt-5 separa el pie del contenido y py-3 le da relleno vertical.
+       mb-0 quita el margen inferior del párrafo. -->
   <footer class="container-fluid text-center text-white mt-5">
     <p class="mb-0 py-3">Librería Kursaal - Trabajo de Bootstrap</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/tienda.js"></script>
 </body>
 </html>

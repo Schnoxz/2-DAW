@@ -9,10 +9,21 @@
 </head>
 <body>
 
+  <!-- Plantillas usadas en esta página:
+       Checkout (formulario y resumen), Features (ventajas) y Blog (columna
+       lateral de ayuda). -->
+
+  <!-- Espaciado: my-5 separa el bloque principal de la barra y del pie; mb-4
+       separa el título del formulario; mb-3 separa cada campo del siguiente;
+       g-4 separa las columnas de las secciones.
+       La rejilla usa col-md-8 para el formulario y col-md-4 para el resumen;
+       en móvil se apilan en ese mismo orden. -->
+
   <nav class="navbar navbar-dark">
     <div class="container">
       <a class="navbar-brand" href="index.html">Librería Kursaal</a>
       <div>
+        <!-- me-3 añade margen a la derecha para separar Inicio de Carrito. -->
         <a class="text-white me-3" href="index.html">Inicio</a>
         <a class="text-white" href="carrito.html">Carrito</a>
       </div>
@@ -22,38 +33,37 @@
   <main class="container my-5">
     <h1 class="mb-4">Datos de envío</h1>
 
+    <!-- Plantilla Checkout: formulario a la izquierda y resumen a la derecha.
+         Los campos obligatorios usan la validación del propio navegador. -->
     <div class="row">
       <div class="col-md-8">
-        <form id="formulario-pedido" novalidate>
+        <form action="factura.html" method="get">
 
+          <!-- mb-3 deja margen inferior en cada grupo para que los campos no
+               queden pegados unos a otros. -->
           <div class="mb-3">
             <label for="nombre" class="form-label">Nombre y apellidos</label>
             <input type="text" class="form-control" id="nombre" required>
-            <div class="invalid-feedback">Escribe tu nombre.</div>
           </div>
 
           <div class="mb-3">
             <label for="correo" class="form-label">Correo electrónico</label>
             <input type="email" class="form-control" id="correo" required>
-            <div class="invalid-feedback">Escribe un correo válido.</div>
           </div>
 
           <div class="mb-3">
             <label for="direccion" class="form-label">Dirección</label>
             <input type="text" class="form-control" id="direccion" required>
-            <div class="invalid-feedback">Escribe tu dirección.</div>
           </div>
 
           <div class="row">
             <div class="col-md-8 mb-3">
               <label for="ciudad" class="form-label">Ciudad</label>
               <input type="text" class="form-control" id="ciudad" required>
-              <div class="invalid-feedback">Escribe tu ciudad.</div>
             </div>
             <div class="col-md-4 mb-3">
               <label for="codigo-postal" class="form-label">Código postal</label>
               <input type="text" class="form-control" id="codigo-postal" pattern="[0-9]{5}" required>
-              <div class="invalid-feedback">El código postal tiene 5 números.</div>
             </div>
           </div>
 
@@ -71,7 +81,6 @@
             <label class="form-check-label" for="condiciones">
               Acepto las condiciones de venta
             </label>
-            <div class="invalid-feedback">Debes aceptar las condiciones.</div>
           </div>
 
           <button type="submit" class="btn btn-primary">Confirmar pedido</button>
@@ -80,22 +89,105 @@
       </div>
 
       <div class="col-md-4">
-        <div class="alert alert-secondary">
-          <h5>Resumen</h5>
-          <p class="mb-1">Subtotal: <span id="subtotal">0,00 €</span></p>
-          <p class="mb-1">IVA: <span id="iva">0,00 €</span></p>
-          <p class="mb-1">Envío: <span id="envio">0,00 €</span></p>
-          <p class="mb-0"><strong>Total: <span id="total">0,00 €</span></strong></p>
+        <h2 class="h4 d-flex justify-content-between align-items-center mb-3">
+          <span>Resumen</span>
+          <span class="badge bg-primary rounded-pill">2</span>
+        </h2>
+
+        <ul class="list-group mb-3">
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Subtotal</span>
+            <span>46,00 €</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>IVA (4 %)</span>
+            <span>1,84 €</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Envío</span>
+            <span>0,00 €</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between fs-5">
+            <strong>Total</strong>
+            <strong>47,84 €</strong>
+          </li>
+        </ul>
+
+        <div class="sidebar">
+          <h2>Envío</h2>
+          <p class="mb-1">Gratis a partir de 30 €.</p>
+          <p class="mb-0">Recogida en tienda en 24 horas.</p>
         </div>
       </div>
     </div>
+
+    <!-- Plantilla Features: tres ventajas con icono debajo del formulario.
+         .seccion añade padding vertical y g-4 separa las tres columnas. -->
+    <section class="seccion">
+      <h2 class="h3 text-center mb-4">Compra con tranquilidad</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
+        <div class="col">
+          <div class="feature-icon">01</div>
+          <h3 class="h5">Pago seguro</h3>
+          <p class="text-muted">Los datos de la tarjeta no se guardan en la web.</p>
+        </div>
+        <div class="col">
+          <div class="feature-icon">02</div>
+          <h3 class="h5">Envío en 24 horas</h3>
+          <p class="text-muted">Preparamos el pedido el mismo día si hay stock.</p>
+        </div>
+        <div class="col">
+          <div class="feature-icon">03</div>
+          <h3 class="h5">Devolución en 30 días</h3>
+          <p class="text-muted">Si el libro no te convence, lo cambiamos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plantilla Blog: artículo principal y columna lateral con ayuda.
+         g-4 separa el artículo de la columna lateral; mt-4 separa las dos
+         cajas de la columna. -->
+    <section class="seccion">
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h2 class="h3">Antes de confirmar</h2>
+          <p>Revisa que la dirección y el correo estén bien escritos. Si falta
+            algún dato, el navegador no deja enviar el formulario y marca el campo
+            en rojo.</p>
+          <p>La factura muestra un pedido de ejemplo con los libros y los
+            importes. El pago es una simulación: no se cobra nada de verdad.</p>
+          <blockquote class="blockquote">
+            <p class="mb-0">«Si tienes dudas con el envío, escríbenos antes de
+              confirmar y lo revisamos contigo.»</p>
+          </blockquote>
+        </div>
+
+        <aside class="col-md-4">
+          <div class="sidebar">
+            <h2>Ayuda con el pedido</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="carrito.html">Volver al carrito</a></li>
+              <li><a href="index.html">Seguir comprando</a></li>
+              <li><a href="factura.html">Ver una factura de ejemplo</a></li>
+            </ul>
+          </div>
+          <div class="sidebar mt-4">
+            <h2>Entradas recientes</h2>
+            <ul class="list-unstyled mb-0">
+              <li>Cinco novelas para empezar el otoño</li>
+              <li>Cómo elegir un libro de informática</li>
+              <li>Qué leemos en el club este mes</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 
+  <!-- mt-5 separa el pie del contenido y py-3 le da relleno vertical.
+       mb-0 quita el margen inferior del párrafo. -->
   <footer class="container-fluid text-center text-white mt-5">
     <p class="mb-0 py-3">Librería Kursaal - Trabajo de Bootstrap</p>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/tienda.js"></script>
 </body>
 </html>

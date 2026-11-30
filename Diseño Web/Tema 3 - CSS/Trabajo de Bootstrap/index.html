@@ -10,24 +10,39 @@
 </head>
 <body>
 
+  <!-- Plantillas usadas en esta página:
+       Album (catálogo de tarjetas), Features (ventajas) y Pricing (planes). -->
+
+  <!-- Espaciado general de la página:
+       my-4 deja margen vertical en la cabecera, g-4 separa las tarjetas y
+       mt-2 / mb-1 ordenan el texto dentro de cada tarjeta. Al pie le doy
+       mt-5 para separarlo del contenido y py-3 para que el texto no quede
+       pegado a los bordes. La rejilla row + col-md-4 pone tres tarjetas por
+       fila en escritorio y una en móvil; h-100 iguala la altura de las
+       tarjetas de una misma fila. -->
+
   <!-- Menú de navegación -->
   <nav class="navbar navbar-dark">
     <div class="container">
       <a class="navbar-brand" href="index.html">Librería Kursaal</a>
       <div>
+        <!-- me-3 añade margen a la derecha para separar Inicio de Carrito. -->
         <a class="text-white me-3" href="index.html">Inicio</a>
         <a class="text-white" href="carrito.html">Carrito</a>
       </div>
     </div>
   </nav>
 
-  <!-- Cabecera de la tienda -->
+  <!-- Cabecera de la tienda.
+       my-4 es margen superior e inferior de la escala 4 de Bootstrap. -->
   <header class="container text-center my-4">
     <h1>Libros de informática y literatura</h1>
     <p class="text-muted">Envío gratis a partir de 30 €</p>
   </header>
 
-  <!-- Catálogo de libros -->
+  <!-- Plantilla Album: catálogo de libros en tarjetas con portada y precio.
+       g-4 es la separación (gutter) entre columnas: no hace falta poner
+       márgenes a cada tarjeta. -->
   <main class="container">
     <div class="row g-4">
 
@@ -35,12 +50,12 @@
         <div class="card h-100">
           <img src="img/don-quijote.svg" class="card-img-top portada" alt="Portada de Don Quijote de la Mancha">
           <div class="card-body">
-            <h5 class="card-title">Don Quijote de la Mancha</h5>
+            <h2 class="h5 card-title">Don Quijote de la Mancha</h2>
             <p class="text-muted mb-1">Miguel de Cervantes</p>
             <span class="badge text-bg-secondary">Novela</span>
             <p class="card-text mt-2">Las aventuras del ingenioso hidalgo y su escudero Sancho Panza.</p>
             <p class="precio">12,50 €</p>
-            <button class="btn btn-primary anadir" data-id="1">Añadir al carrito</button>
+            <a href="carrito.html" class="btn btn-primary">Añadir al carrito</a>
           </div>
         </div>
       </div>
@@ -49,12 +64,12 @@
         <div class="card h-100">
           <img src="img/el-hobbit.svg" class="card-img-top portada" alt="Portada de El Hobbit">
           <div class="card-body">
-            <h5 class="card-title">El Hobbit</h5>
+            <h2 class="h5 card-title">El Hobbit</h2>
             <p class="text-muted mb-1">J. R. R. Tolkien</p>
             <span class="badge text-bg-secondary">Fantasía</span>
             <p class="card-text mt-2">Bilbo Bolsón y un grupo de enanos van en busca de un tesoro.</p>
             <p class="precio">15,90 €</p>
-            <button class="btn btn-primary anadir" data-id="2">Añadir al carrito</button>
+            <a href="carrito.html" class="btn btn-primary">Añadir al carrito</a>
           </div>
         </div>
       </div>
@@ -63,12 +78,12 @@
         <div class="card h-100">
           <img src="img/sapiens.svg" class="card-img-top portada" alt="Portada de Sapiens">
           <div class="card-body">
-            <h5 class="card-title">Sapiens</h5>
+            <h2 class="h5 card-title">Sapiens</h2>
             <p class="text-muted mb-1">Yuval Noah Harari</p>
             <span class="badge text-bg-secondary">Ensayo</span>
             <p class="card-text mt-2">Breve historia de la humanidad, desde la prehistoria hasta hoy.</p>
             <p class="precio">21,00 €</p>
-            <button class="btn btn-primary anadir" data-id="3">Añadir al carrito</button>
+            <a href="carrito.html" class="btn btn-primary">Añadir al carrito</a>
           </div>
         </div>
       </div>
@@ -77,12 +92,12 @@
         <div class="card h-100">
           <img src="img/cien-anos.svg" class="card-img-top portada" alt="Portada de Cien años de soledad">
           <div class="card-body">
-            <h5 class="card-title">Cien años de soledad</h5>
+            <h2 class="h5 card-title">Cien años de soledad</h2>
             <p class="text-muted mb-1">Gabriel García Márquez</p>
             <span class="badge text-bg-secondary">Novela</span>
             <p class="card-text mt-2">La historia de la familia Buendía en el pueblo de Macondo.</p>
             <p class="precio">18,75 €</p>
-            <button class="btn btn-primary anadir" data-id="4">Añadir al carrito</button>
+            <a href="carrito.html" class="btn btn-primary">Añadir al carrito</a>
           </div>
         </div>
       </div>
@@ -91,12 +106,12 @@
         <div class="card h-100">
           <img src="img/el-nombre-del-viento.svg" class="card-img-top portada" alt="Portada de El nombre del viento">
           <div class="card-body">
-            <h5 class="card-title">El nombre del viento</h5>
+            <h2 class="h5 card-title">El nombre del viento</h2>
             <p class="text-muted mb-1">Patrick Rothfuss</p>
             <span class="badge text-bg-secondary">Fantasía</span>
             <p class="card-text mt-2">Kvothe cuenta su vida: su infancia, la universidad y la magia.</p>
             <p class="precio">19,95 €</p>
-            <button class="btn btn-primary anadir" data-id="5">Añadir al carrito</button>
+            <a href="carrito.html" class="btn btn-primary">Añadir al carrito</a>
           </div>
         </div>
       </div>
@@ -105,12 +120,12 @@
         <div class="card h-100">
           <img src="img/codigo-limpio.svg" class="card-img-top portada" alt="Portada de Código limpio">
           <div class="card-body">
-            <h5 class="card-title">Código limpio</h5>
+            <h2 class="h5 card-title">Código limpio</h2>
             <p class="text-muted mb-1">Robert C. Martin</p>
             <span class="badge text-bg-secondary">Informática</span>
             <p class="card-text mt-2">Consejos para escribir código fácil de leer y de mantener.</p>
             <p class="precio">29,90 €</p>
-            <button class="btn btn-primary anadir" data-id="6">Añadir al carrito</button>
+            <a href="carrito.html" class="btn btn-primary">Añadir al carrito</a>
           </div>
         </div>
       </div>
@@ -118,11 +133,94 @@
     </div>
   </main>
 
+  <!-- Plantilla Features: tres columnas con un icono y una ventaja cada una.
+       .seccion añade padding vertical; g-4 separa las tres columnas. -->
+  <section class="container seccion">
+    <h2 class="h3 text-center mb-4">Por qué comprar en Kursaal</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
+      <div class="col">
+        <div class="feature-icon">01</div>
+        <h3 class="h5">Envío gratis</h3>
+        <p class="text-muted">A partir de 30 € de compra no pagas gastos de envío.</p>
+      </div>
+      <div class="col">
+        <div class="feature-icon">02</div>
+        <h3 class="h5">Recogida en tienda</h3>
+        <p class="text-muted">Reserva por la web y recoge el libro en 24 horas.</p>
+      </div>
+      <div class="col">
+        <div class="feature-icon">03</div>
+        <h3 class="h5">Devolución sencilla</h3>
+        <p class="text-muted">Tienes 30 días para cambiar el libro si no te convence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plantilla Pricing: tres planes con tarjeta, precio y lista de ventajas.
+       py-3 da relleno a la cabecera de cada plan y my-0 quita el margen del
+       título para que la cabecera quede compacta. -->
+  <section class="container seccion">
+    <h2 class="h3 text-center mb-1">Club de lectura</h2>
+    <p class="text-center text-muted mb-4">Elige un plan y cambia cuando quieras.</p>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="col">
+        <div class="card h-100 text-center">
+          <div class="card-header py-3">
+            <h3 class="h5 my-0">Lector</h3>
+          </div>
+          <div class="card-body">
+            <p class="display-6">0 €<small class="text-muted fs-6">/mes</small></p>
+            <ul class="list-unstyled">
+              <li>Acceso al catálogo</li>
+              <li>Boletín mensual</li>
+              <li>5 % de descuento</li>
+            </ul>
+            <button type="button" class="btn btn-outline-dark w-100">Empezar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center plan-destacado">
+          <div class="card-header py-3">
+            <h3 class="h5 my-0">Club</h3>
+          </div>
+          <div class="card-body">
+            <p class="display-6">19 €<small class="text-muted fs-6">/mes</small></p>
+            <ul class="list-unstyled">
+              <li>Libro del mes</li>
+              <li>Encuentro mensual</li>
+              <li>15 % de descuento</li>
+            </ul>
+            <button type="button" class="btn btn-primary w-100">Elegir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center">
+          <div class="card-header py-3">
+            <h3 class="h5 my-0">Familiar</h3>
+          </div>
+          <div class="card-body">
+            <p class="display-6">29 €<small class="text-muted fs-6">/mes</small></p>
+            <ul class="list-unstyled">
+              <li>Hasta cuatro personas</li>
+              <li>20 % de descuento</li>
+              <li>Actividades infantiles</li>
+            </ul>
+            <button type="button" class="btn btn-outline-dark w-100">Elegir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- mt-5 separa el pie del contenido y py-3 le da relleno vertical.
+       mb-0 quita el margen inferior del párrafo para que no sobre espacio. -->
   <footer class="container-fluid text-center text-white mt-5">
     <p class="mb-0 py-3">Librería Kursaal - Trabajo de Bootstrap</p>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/tienda.js"></script>
 </body>
 </html>

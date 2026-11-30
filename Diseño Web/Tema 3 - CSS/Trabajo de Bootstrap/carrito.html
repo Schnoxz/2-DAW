@@ -9,10 +9,21 @@
 </head>
 <body>
 
+  <!-- Plantillas usadas en esta página:
+       Checkout (resumen del pedido), Pricing (tabla de envíos) y Album
+       (tarjetas de libros recomendados). -->
+
+  <!-- Espaciado: my-5 separa el bloque principal de la barra y del pie; mb-4
+       separa el título de la tabla; g-4 separa la tabla del resumen;
+       mb-3 deja aire entre el resumen y el botón de compra.
+       La rejilla usa col-lg-8 para la tabla y col-lg-4 para el resumen; en
+       pantallas pequeñas las dos columnas se apilan. -->
+
   <nav class="navbar navbar-dark">
     <div class="container">
       <a class="navbar-brand" href="index.html">Librería Kursaal</a>
       <div>
+        <!-- me-3 añade margen a la derecha para separar Inicio de Carrito. -->
         <a class="text-white me-3" href="index.html">Inicio</a>
         <a class="text-white" href="carrito.html">Carrito</a>
       </div>
@@ -22,52 +33,167 @@
   <main class="container my-5">
     <h1 class="mb-4">Tu carrito</h1>
 
-    <table class="table tabla-carrito" id="tabla-carrito">
-      <thead>
-        <tr>
-          <th>Libro</th>
-          <th>Cantidad</th>
-          <th>Precio</th>
-          <th>Importe</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody id="cuerpo-carrito">
-        <!-- Aquí JavaScript escribe los libros del carrito -->
-      </tbody>
-    </table>
+    <div class="row g-4">
 
-    <div class="row justify-content-end">
-      <div class="col-md-4">
-        <p class="d-flex justify-content-between">
-          <span>Subtotal</span>
-          <span id="subtotal">0,00 €</span>
-        </p>
-        <p class="d-flex justify-content-between">
-          <span>IVA (4 %)</span>
-          <span id="iva">0,00 €</span>
-        </p>
-        <p class="d-flex justify-content-between">
-          <span>Envío</span>
-          <span id="envio">0,00 €</span>
-        </p>
-        <hr>
-        <p class="d-flex justify-content-between fs-5">
-          <strong>Total</strong>
-          <strong id="total">0,00 €</strong>
-        </p>
+      <!-- Tabla del carrito con un pedido de ejemplo. Al no haber JavaScript,
+           las filas y los importes están escritos directamente en el HTML. -->
+      <div class="col-lg-8">
+        <div class="table-responsive">
+          <table class="table tabla-carrito">
+            <caption>Pedido de ejemplo con dos libros.</caption>
+            <thead>
+              <tr>
+                <th>Libro</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Importe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Don Quijote de la Mancha</strong>
+                  <span class="d-block small text-muted">Miguel de Cervantes</span>
+                </td>
+                <td>2</td>
+                <td>12,50 €</td>
+                <td>25,00 €</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Sapiens</strong>
+                  <span class="d-block small text-muted">Yuval Noah Harari</span>
+                </td>
+                <td>1</td>
+                <td>21,00 €</td>
+                <td>21,00 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <a href="index.html" class="btn btn-outline-dark">Seguir comprando</a>
+      </div>
+
+      <!-- Plantilla Checkout: resumen con lista de importes y total.
+           mb-3 separa la lista del botón; los bordes de la lista los pone
+           Bootstrap con .list-group. -->
+      <div class="col-lg-4">
+        <h2 class="h4 d-flex justify-content-between align-items-center mb-3">
+          <span>Resumen</span>
+          <span class="badge bg-primary rounded-pill">2</span>
+        </h2>
+
+        <ul class="list-group mb-3">
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Subtotal</span>
+            <span>46,00 €</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>IVA (4 %)</span>
+            <span>1,84 €</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Envío</span>
+            <span>0,00 €</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between fs-5">
+            <strong>Total</strong>
+            <strong>47,84 €</strong>
+          </li>
+        </ul>
 
         <a href="checkout.html" class="btn btn-primary w-100">Continuar con la compra</a>
-        <a href="index.html" class="btn btn-link w-100">Seguir comprando</a>
       </div>
+
     </div>
   </main>
 
+  <!-- Plantilla Pricing: tabla comparativa con las modalidades de envío.
+       .seccion añade padding vertical y mb-3 separa el título de la tabla. -->
+  <section class="container seccion">
+    <h2 class="h3 mb-3">Formas de envío</h2>
+    <div class="table-responsive">
+      <table class="table table-bordered tabla-envio align-middle">
+        <caption>Precios y plazos de las modalidades de envío.</caption>
+        <thead>
+          <tr>
+            <th>Modalidad</th>
+            <th>Plazo</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Recogida en tienda</td>
+            <td>24 horas</td>
+            <td>0,00 €</td>
+          </tr>
+          <tr>
+            <td>Envío estándar</td>
+            <td>2 o 3 días</td>
+            <td>3,95 €</td>
+          </tr>
+          <tr>
+            <td>Envío express</td>
+            <td>24 horas</td>
+            <td>7,95 €</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Plantilla Album: tarjetas de libros recomendados.
+       mb-4 separa el título de las tarjetas y g-4 hace lo mismo entre ellas. -->
+  <section class="container seccion">
+    <h2 class="h3 mb-4">También te puede interesar</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+      <div class="col">
+        <div class="card h-100">
+          <img src="img/el-hobbit.svg" class="card-img-top portada" alt="Portada de El Hobbit">
+          <div class="card-body">
+            <h3 class="h5 card-title">El Hobbit</h3>
+            <p class="text-muted mb-1">J. R. R. Tolkien</p>
+            <p class="precio">15,90 €</p>
+            <a href="index.html" class="btn btn-sm btn-outline-dark">Ver en la tienda</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <img src="img/sapiens.svg" class="card-img-top portada" alt="Portada de Sapiens">
+          <div class="card-body">
+            <h3 class="h5 card-title">Sapiens</h3>
+            <p class="text-muted mb-1">Yuval Noah Harari</p>
+            <p class="precio">21,00 €</p>
+            <a href="index.html" class="btn btn-sm btn-outline-dark">Ver en la tienda</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <img src="img/codigo-limpio.svg" class="card-img-top portada" alt="Portada de Código limpio">
+          <div class="card-body">
+            <h3 class="h5 card-title">Código limpio</h3>
+            <p class="text-muted mb-1">Robert C. Martin</p>
+            <p class="precio">29,90 €</p>
+            <a href="index.html" class="btn btn-sm btn-outline-dark">Ver en la tienda</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- mt-5 separa el pie del contenido y py-3 le da relleno vertical.
+       mb-0 quita el margen inferior del párrafo. -->
   <footer class="container-fluid text-center text-white mt-5">
     <p class="mb-0 py-3">Librería Kursaal - Trabajo de Bootstrap</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/tienda.js"></script>
 </body>
 </html>
