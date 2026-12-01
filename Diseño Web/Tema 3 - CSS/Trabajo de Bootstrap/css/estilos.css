@@ -70,11 +70,13 @@ footer {
   font-weight: bold;
 }
 
-/* padding: 2.5rem 0 da aire dentro de la sección: arriba y abajo hay relleno
-   y los lados quedan a 0 porque el .container ya limita el ancho. Se usa
-   padding y no margin para que el espacio forme parte de la sección. */
+/* padding-top y padding-bottom dan aire dentro de la sección. No uso el atajo
+   padding: 2.5rem 0 porque ese 0 borra el relleno lateral del .container y las
+   filas con g-4 se salían 12 px por la derecha en el móvil. Se usa padding y no
+   margin para que el espacio forme parte de la sección. */
 .seccion {
-  padding: 2.5rem 0;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
 }
 
 /* width y height crean un cuadrado; margin-bottom separa el icono del título
