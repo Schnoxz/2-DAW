@@ -45,14 +45,17 @@
        márgenes a cada tarjeta. -->
   <main class="container">
     <div class="row g-4">
-
+      <!-- Tarjeta de libro col-md-4 es para que cada tarjeta ocupe 1/3 del ancho en pantallas medianas y mayores -->
       <div class="col-md-4">
+        <!-- h-100 hace que la tarjeta ocupe toda la altura de la columna, para que todas las tarjetas de la fila tengan la misma altura -->
         <div class="card h-100">
           <img src="img/don-quijote.svg" class="card-img-top portada" alt="Portada de Don Quijote de la Mancha">
           <div class="card-body">
             <h2 class="h5 card-title">Don Quijote de la Mancha</h2>
+            <!-- mb-1 es margen inferior de la escala 1 de Bootstrap, para separar el autor del título -->
             <p class="text-muted mb-1">Miguel de Cervantes</p>
             <span class="badge text-bg-secondary">Novela</span>
+            <!-- mt-2 es margen superior de la escala 2 de Bootstrap, para separar el texto del género -->
             <p class="card-text mt-2">Las aventuras del ingenioso hidalgo y su escudero Sancho Panza.</p>
             <p class="precio">12,50 €</p>
             <a href="carrito.html" class="btn btn-primary">Añadir al carrito</a>
@@ -137,6 +140,7 @@
        .seccion añade padding vertical; g-4 separa las tres columnas. -->
   <section class="container seccion">
     <h2 class="h3 text-center mb-4">Por qué comprar en Kursaal</h2>
+    <!-- row-cols-1 sirve para que en pantallas pequeñas las columnas se apilen, row-cols-md-3 crea tres columnas en pantallas medianas y mayores y el g-4 añade margen entre ellas, text-center centra el texto -->
     <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
       <div class="col">
         <div class="feature-icon">01</div>
@@ -166,6 +170,7 @@
     <div class="row row-cols-1 row-cols-md-3 g-4">
       <div class="col">
         <div class="card h-100 text-center">
+          <!-- py-3 da relleno vertical a la cabecera; la escala va de 0 a 5 -->
           <div class="card-header py-3">
             <h3 class="h5 my-0">Lector</h3>
           </div>
