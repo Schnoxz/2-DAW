@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Semáforo de vencimientos</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1100px; height: 620px;
+    padding: 56px 64px;
+    background: #123a5c;
+    color: #ffffff;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  .etiqueta { font-size: 18px; letter-spacing: 3px; color: #9fc0dc; text-transform: uppercase; }
+  h1 { font-size: 52px; margin: 14px 0 40px; letter-spacing: -1px; }
+  .filas { display: flex; flex-direction: column; gap: 18px; }
+  .fila {
+    display: flex; align-items: center; gap: 26px;
+    background: #ffffff; color: #123a5c;
+    border-radius: 14px; padding: 22px 30px;
+  }
+  .punto { width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; }
+  .rojo { background: #c2413a; }
+  .ambar { background: #e3a13a; }
+  .verde { background: #2f8f5b; }
+  .titulo { font-size: 30px; font-weight: 700; min-width: 220px; }
+  .detalle { font-size: 22px; color: #56708a; }
+  .pie { position: absolute; bottom: 34px; left: 64px; font-size: 18px; color: #8fb0cb; }
+</style>
+</head>
+<body>
+  <div class="etiqueta">TachoAviso · Panel de vencimientos</div>
+  <h1>El semáforo ordena por urgencia</h1>
+  <div class="filas">
+    <div class="fila"><span class="punto rojo"></span><span class="titulo">Rojo</span><span class="detalle">7 días o menos, o ya vencido</span></div>
+    <div class="fila"><span class="punto ambar"></span><span class="titulo">Ámbar</span><span class="detalle">de 8 a 30 días por delante</span></div>
+    <div class="fila"><span class="punto verde"></span><span class="titulo">Verde</span><span class="detalle">31 días o más de margen</span></div>
+  </div>
+  <div class="pie">El color se decide por los días que faltan, no por el trámite.</div>
+</body>
+</html>
