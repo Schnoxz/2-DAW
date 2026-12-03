@@ -2,64 +2,64 @@
 
 - **Curso:** Itinerario Personal para la Empleabilidad II - DAW
 - **Unidad:** 6 · El marketing
-- **Estado:** respuesta completa
+- **Estado:** respuesta basada en el libro (UD6, páginas 126-127)
 - **Enunciado:** ventajas del departamento de atención al cliente y factores clave de la atención al cliente
 
 ---
 
 ## 1. ¿Cuáles son las ventajas del departamento de atención al cliente?
 
-La atención al cliente es la parte de la empresa que habla con el cliente antes de
-comprar, mientras usa el producto y después. Tener un departamento que se ocupe de
-eso, en vez de dejarlo «como salga», tiene varias ventajas.
+La atención al cliente se apoya en la idea de que «el cliente siempre tiene la
+razón». El marketing no busca solo cubrir las necesidades del cliente, también
+alcanzar los objetivos de la empresa, y para eso el cliente es la quinta P del
+marketing mix: las personas. Si no se atiende bien y el cliente no queda
+satisfecho, se irá a la competencia y habrá que gastar dinero en buscar clientes
+nuevos, cuando con menos se habría mantenido a los que ya estaban.
 
-- **Fideliza.** Un cliente con un problema resuelto vuelve más tranquilo que uno al
-  que nunca le ha hecho falta llamar. Retener cuesta menos que captar uno nuevo.
-- **Diferencia el producto.** Dos tiendas venden lo mismo; una contesta en dos horas
-  y la otra en dos días. El cliente recuerda eso.
-- **Reduce reclamaciones y devoluciones.** Muchas quejas nacen de una duda mal
-  resuelta. Si la tienda explica cómo funciona la garantía, el cliente no la reclama
-  después.
-- **Da información para mejorar.** Quien atiende es el primero que ve dónde se
-  atasca la gente. Una aerolínea sabe que el problema es el equipaje de mano porque
-  el 40 % de las llamadas lo pregunta.
-- **Genera boca a boca.** En una compañía de luz, que el operador explique la
-  factura sin prisa hace que el cliente la recomiende en su rellano.
-- **Protege la marca.** Con un fallo bien resuelto, el cliente se queda con cómo le
-  trataron y no con lo que falló.
-- **Ahorra costes.** Cada cliente que repite y no llama es una venta hecha sin
-  gastar en publicidad nueva.
+Las ventajas de tener un departamento de atención al cliente son:
 
-Una tienda de barrio funciona así sin llamarlo departamento: el dueño sabe quién
-compra qué y le avisa cuando llega su pedido. Lo mismo hace una tienda online con
-un chat que responde de verdad y no con respuestas copiadas.
-
----
+- **Se pierden menos clientes.** Eso reduce costes, porque no hay que buscar
+  clientes nuevos que sustituyan a los que se han ido.
+- **Reduce el número de reclamaciones.** Primero porque se atiende mejor, y en
+  caso de queja o sugerencia porque se hace un seguimiento hasta resolverla.
+- **Los clientes quedan más satisfechos** si la empresa tiene una persona
+  responsable de atenderles y que sabe resolver la reclamación. Mejora la imagen
+  de la empresa.
+- **Se obtiene información** a partir de las quejas y sugerencias: posibles
+  productos defectuosos y posibles mejoras del producto.
+- **Se puede medir la satisfacción** de los clientes a través de encuestas.
+- **Se gestiona el servicio postventa** y las posibles devoluciones.
+- **Motiva y forma al resto del personal** en la orientación y atención hacia el
+  cliente, con charlas y otras acciones.
+- **Reduce las reclamaciones legales** y el gasto en defensa jurídica en los
+  juzgados o en las oficinas del consumidor.
 
 ## 2. Enumera los factores claves de atención al cliente
 
-No basta con contestar. Lo que marca la diferencia es esto.
+Un estudio de A. Valerie y colaboradores recogió los 10 factores que más valoran
+los clientes. No todos pesan igual:
 
-1. **Rapidez.** El cliente quiere una respuesta, no una explicación larga. Plazo
-   claro y cumplido, aunque sea para decir «lo estoy mirando».
-2. **Claridad.** Sin tecnicismos y sin plantillas que no vienen al caso. Que se
-   entienda a la primera.
-3. **Empatía.** Ponerse en el sitio del otro y reconocer el problema antes de dar la
-   solución. Quien llega con una maleta perdida no necesita un discurso.
-4. **Fiabilidad.** Hacer lo prometido. Si digo «te llamo hoy», llamo hoy.
-5. **Accesibilidad del canal.** Que exista teléfono, correo o chat y estén a la
-   vista. Un número escondido tres clics abajo es publicidad de mala atención.
-6. **Personalización.** Tratar cada caso por lo que es, no como un número de
-   expediente.
-7. **Transparencia.** Precio, condiciones y datos que se guardan, dichos sin letra
-   pequeña.
-8. **Capacidad de resolver.** Quien atiende tiene que poder decidir. Pasar el aviso
-   a otro departamento sin más retrasa el problema del cliente.
-9. **Registro y seguimiento.** Que la incidencia no se pierda y que el cliente no
-   tenga que contar lo mismo cinco veces a cinco personas.
-10. **Medición.** Saber cuánto se tarda en contestar y cuántas quejas se repiten.
-    Sin números no se puede mejorar nada.
-
-El cliente compara con lo que ya conoce: la compañía de luz que le devolvió la
-llamada ese mismo día, el repartidor que subió la mudanza a mano. La atención se
-juzga frente a otros, no frente al papel.
+1. **Cumplir todas las promesas (34 %).** Es el más importante. Son las promesas
+   explicadas verbalmente, las que aparecen en catálogos y carteles y las que se
+   supone que debe cumplir la empresa, porque están en la mente del comprador.
+2. **Respetar el tiempo del cliente (22 %).** El cliente valora que la empresa
+   se preocupe por su tiempo; no hace falta atender de forma inmediata, pero sí
+   que se aprecie interés por hacerlo.
+3. **Obsesión por los detalles (11 %).** Mantener la relación en el aspecto
+   físico de las personas y de las instalaciones: frío, calor, limpieza,
+   comodidad, limpieza física del personal.
+4. **Ser siempre cortés.** Supone el 19 % de la satisfacción junto con los tres
+   factores siguientes. El cliente espera que se le atienda de forma cortés y
+   educada.
+5. **Mantener un rol profesional.** Que los trabajadores asuman un rol
+   profesional y que tengan claro qué deben hacer y qué no.
+6. **Dar seguridad al cliente.** Que el cliente perciba seguridad psicológica de
+   profesionalidad en toda la empresa y no solo en quien le atiende.
+7. **Respetar la confidencialidad.** Con la gran circulación de información, el
+   cliente espera que no se haga un uso ilegal de sus datos.
+8. **Ser muy accesibles.** El acceso se ve en la atención telefónica o por
+   correo: si hay alguien al otro lado o no contesta nunca.
+9. **Comunicar comprensiblemente (14 %).** Hay que comunicarse con el cliente de
+   forma comprensible y no en una jerga técnica que no comprenda.
+10. **Reaccionar frente al error.** Saber reconocer un error se valora de forma
+    positiva por los clientes, aunque es lo que menos puntúa de los 10 factores.

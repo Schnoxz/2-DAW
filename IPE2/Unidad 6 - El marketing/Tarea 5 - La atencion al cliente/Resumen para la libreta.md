@@ -1,31 +1,27 @@
 # Tarea 5 · La atención al cliente — chuleta para la libreta
 
+«El cliente siempre tiene la razón». El cliente es la 5ª P (personas). Si no se le atiende bien, se va a la competencia y hay que gastar en captar clientes nuevos.
+
 ## 1. Ventajas del departamento de atención al cliente
 
-Atención al cliente = parte de la empresa que habla con el cliente antes de
-comprar, durante el uso y después.
+1. Se pierden menos clientes → menos costes de captación.
+2. Reduce el número de reclamaciones (mejor trato y seguimiento hasta resolver).
+3. Clientes más satisfechos si hay un responsable que sabe resolver.
+4. Se obtiene información: quejas, sugerencias, productos defectuosos y mejoras.
+5. Se mide la satisfacción con encuestas.
+6. Se gestiona el servicio postventa y las devoluciones.
+7. Motiva y forma al personal en atención al cliente.
+8. Reduce reclamaciones legales y gasto en defensa jurídica.
 
-- **Fideliza:** un problema resuelto hace volver. Retener cuesta menos que captar.
-- **Diferencia:** dos tiendas iguales; una contesta en 2 h y otra en 2 días.
-- **Reduce reclamaciones y devoluciones:** muchas quejas nacen de una duda mal
-  resuelta.
-- **Informa para mejorar:** quien atiende ve antes dónde se atasca la gente.
-- **Genera boca a boca:** el buen trato se recomienda.
-- **Protege la marca:** de un fallo se recuerda cómo te trataron.
-- **Ahorra costes:** el cliente que repite es venta sin publicidad nueva.
+## 2. Factores clave (estudio de A. Valerie)
 
-## 2. Factores clave de atención al cliente
-
-1. **Rapidez:** respuesta y plazo claro, aunque sea «lo estoy mirando».
-2. **Claridad:** sin tecnicismos ni plantillas fuera de lugar.
-3. **Empatía:** reconocer el problema antes de dar la solución.
-4. **Fiabilidad:** cumplir lo prometido.
-5. **Accesibilidad del canal:** teléfono, correo o chat a la vista.
-6. **Personalización:** cada caso, no un número de expediente.
-7. **Transparencia:** precio, condiciones y datos sin letra pequeña.
-8. **Capacidad de resolver:** quien atiende decide, no pasa el aviso.
-9. **Registro y seguimiento:** la incidencia no se pierde ni se repite.
-10. **Medición:** saber cuánto se tarda y cuántas quejas se repiten.
-
-El cliente compara con lo que ya conoce: la compañía que devolvió la llamada ese
-día, el repartidor que subió la mudanza a mano.
+1. **Cumplir las promesas — 34 %.** El más importante: promesas verbales, catálogos, carteles y lo que el comprador da por hecho.
+2. **Respetar el tiempo — 22 %.** Que se aprecie interés, aunque no sea inmediato.
+3. **Obsesión por los detalles — 11 %.** Frío, calor, limpieza, comodidad, aspecto del personal.
+4. **Ser siempre cortés.** (Con 5, 6 y 7 suman 19 %.)
+5. **Mantener un rol profesional.** Saber qué se debe hacer y qué no.
+6. **Dar seguridad.** Que se perciba profesionalidad en toda la empresa.
+7. **Respetar la confidencialidad.** No hacer uso ilegal de los datos.
+8. **Ser muy accesibles.** Que haya alguien al teléfono o al correo.
+9. **Comunicar comprensiblemente — 14 %.** Sin jerga técnica.
+10. **Reaccionar frente al error.** Se valora, aunque es lo que menos puntúa.

@@ -1,79 +1,38 @@
 # Tarea 3 · El precio y la promoción — chuleta para la libreta
 
-## 1. El precio: factores y métodos
+## 1. Factores del precio
 
-Precio = única de las 4P que ingresa. Se mueve entre un suelo y un techo.
+El precio también comunica estatus y sitúa en el mapa de posicionamiento. Tres factores:
 
-- **Internos:** costes (marcan el suelo), objetivos (cuota o margen), resto del
-  marketing mix, ciclo de vida (introducción bajo; madurez defiende cuota).
-- **Externos:** demanda y elasticidad (pan y gasolina rígidos; cine y viaje
-  elásticos), competencia, valor percibido, tipo de cliente y canal, ley (IVA
-  incluido; prohibido pactar precios entre rivales).
-
-**Tres métodos:**
-
-1. **Costes:** coste unitario + margen. Cubre gastos; ignora el valor percibido.
-2. **Competencia:** al nivel del mercado. Para productos muy parecidos.
-3. **Valor percibido:** lo que el cliente cree que gana. Más margen; difícil de
-   justificar con datos.
-
-**Práctica:** mínimo por costes + máximo por valor percibido → elegir dentro de la
-horquilla mirando a la competencia. Si el mínimo supera el máximo, no es viable.
+- **Costes:** coste del producto + lo que se quiere ganar; comprobar si hay demanda. Si sale alto, reducir costes o margen.
+- **Consumidores:** lo que el cliente cree que vale. Por encima vende poco; por debajo, más barato de lo normal.
+- **Competencia:** producto parecido → precio similar; captar clientes → bajar; más calidad → subir.
 
 ## 2. Estrategias de precios
 
-- **Penetración:** bajo al entrar para ganar cuota. Ej.: tarifa de lanzamiento.
-- **Descremación:** alto al lanzar y bajar después. Ej.: móvil de gama alta.
-  Necesita marca.
-- **Psicológico:** terminar en 9, 95 o 99. Ej.: 9,99 €/mes.
-- **Prestigio:** alto como señal de calidad. Ej.: lujo.
-- **Paquete:** varios productos o meses con descuento. Ej.: bono de gimnasio.
-- **Descuentos:** volumen, pago anual, pronto pago. Ej.: seguro anual.
-- **Línea de producto:** versiones escalonadas. Ej.: acabados de un coche.
-- **Dinámico:** cambia con demanda, hora o disponibilidad. Ej.: vuelo.
-- **Gancho:** producto a pérdida para que entren. Ej.: leche a coste. Solo vale si
-  compran algo más.
-- **Freemium:** básico gratis y se cobra el resto. Ej.: app con anuncios.
-
-En negocio pequeño: penetración, psicológico y descuentos, y se pueden combinar.
+- **Precio gancho:** producto muy barato para que entren y compren otros. La leche del súper.
+- **Penetración:** precio bajo al entrar en el mercado o al lanzar un producto para captar clientes.
+- **Psicológicos:** 95, 99 o ceros; mejor impares que pares.
+- **Descremados/desnatados:** caro al principio (gama alta) y se baja poco a poco. La tecnología.
+- **Prestigio:** precio alto = calidad; el indeciso busca el precio medio.
+- **Descuento:** rebajas (enero, verano), *rappel* por cantidad y pronto pago (30-60 días).
+- **Discriminación:** precios distintos a colectivos o zonas. Discoteca, autobús de jubilados.
+- **Paquete:** el pack entero más barato que por separado. 3 latas de atún.
+- **En dos partes (cautivo):** fijo + variable. Pizza base + ingredientes; café barato y cápsulas caras.
 
 ## 3. La promoción
 
-Definición: comunica el producto y convence para comprarlo. Es la «P» de
-comunicación: hay que darlo a conocer y recordarlo.
+Tres funciones: **comunicar** que existe, **persuadir** para comprar y **recordar**.
 
-1. **Publicidad:** pagada, no personal, medio masivo. Ej.: TV, Google Ads.
-2. **Promoción de ventas:** incentivo a corto plazo. Ej.: 3x2, vales, prueba
-   gratis, mes gratis.
-3. **Relaciones públicas:** imagen sin pagar espacio. Ej.: nota de prensa,
-   patrocinio, evento.
-4. **Venta personal:** trato directo. Ej.: dependiente que explica dos portátiles.
-   Es la más cara; se reserva para ticket alto.
-5. **Marketing directo:** personalizado y medible. Ej.: correo, SMS, boletín.
-6. **Marketing digital:** redes, SEO, SEM, influencia. No es una actividad nueva:
-   es el canal donde se hacen las otras.
-
-La promoción de ventas da resultados rápidos pero dura lo que dura; el resto
-construye marca y tarda.
+- **Publicidad:** medios de masas (TV, radio, prensa), SEO/SEM, buzoneo, mailing, redes. Debe captar atención, ser creíble y recordarse. Se elige por coste y público.
+- **Merchandising:** destacar en el punto de venta: rótulos, escaparates, carteles, disposición (estanterías, altura, pasillos), ambientación (luz, color, música) y artículos publicitarios.
+- **Promoción de ventas:** corta duración: muestras, regalos, degustaciones, 2x1, 3x2, sorteos.
+- **Fidelización:** conservar al cliente: no defraudar, puntos acumulables, vales descuento.
+- **Relaciones públicas:** imagen positiva: patrocinio cultural o deportivo, donaciones a ONG.
+- **Venta directa:** comercial y cliente, persona a persona; persuade, informa y recoge información.
 
 ## 4. Dayketing y trucos de supermercado
 
-**Dayketing:** campaña alrededor de un día señalado, para tener excusa y motivo.
-Ej.: Black Friday, Día del Padre y de la Madre, San Valentín, Halloween, día del
-libro, una fecha inventada por la marca.
+**Dayketing:** usar fechas señaladas como excusa para aumentar ventas; también para comunicar valores y conectar con el público.
 
-**Trucos de supermercado:**
-
-- Precios terminados en 9: 1,99 se lee como 1 y algo.
-- Básicos al fondo (leche, pan, huevos): obligan a pasar por todo.
-- Carro grande en vez de cesta: cabe más y se compra más.
-- Lo que interesa vender, a la altura de los ojos; lo barato, abajo.
-- Productos infantiles a la altura del niño.
-- Cabeceras de pasillo: parecen oferta y muchas veces no lo son.
-- Ganchos 3x2 o segunda al 50 %: a veces sale más caro que una unidad.
-- Música lenta y luz cálida: se camina despacio y se mira más.
-- Olor a pan recién hecho, casi siempre artificial.
-- Degustaciones y puestos atendidos: el que prueba compra.
-- Impulsos junto a la caja: chicles, pilas, chocolate.
-- Envase «familiar» que no siempre es más barato por kilo.
-- Bolsas de pago o «gratis» a partir de un mínimo: empujan a gastar más.
+**Trucos:** carrito a la izquierda · marketing olfativo · básicos al fondo · altura de los ojos · música lenta · precios en 5, 6, 7 o 9 · obligación de parar · productos desordenados · góndolas y cabeceras · iluminación.
