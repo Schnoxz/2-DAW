@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio · Formulario con localStorage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Formulario con localStorage</h1>
+    <p class="subtitulo">
+      Los datos se guardan en el navegador bajo la clave <code>datos_usuario_dwec</code>.
+      Si recargas la página, el formulario se rellena solo.
+    </p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Datos de contacto</h2>
+
+      <form id="form-datos">
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required
+                 placeholder="Ej. Ana Pérez">
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" required
+                 placeholder="Ej. ana@correo.com">
+        </div>
+
+        <div class="campo">
+          <label for="direccion">Dirección</label>
+          <textarea id="direccion" name="direccion" rows="3" required
+                    placeholder="Calle, número, ciudad"></textarea>
+        </div>
+
+        <div class="botones">
+          <button type="submit">Guardar datos</button>
+          <button type="button" id="btn-borrar" class="peligro">Borrar datos</button>
+        </div>
+      </form>
+
+      <p id="estado" class="visor" role="status"></p>
+    </section>
+
+    <section class="panel" id="panel-resumen">
+      <h2>Lo que hay guardado</h2>
+      <p id="resumen">Todavía no hay nada guardado.</p>
+    </section>
+  </main>
+
+  <script src="js/formulario.js"></script>
+</body>
+</html>

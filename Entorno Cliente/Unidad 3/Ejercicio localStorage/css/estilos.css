@@ -1,0 +1,131 @@
+/* Estilos del ejercicio de localStorage.
+   Mismo aspecto oscuro que las entregas de la unidad, sin Bootstrap
+   para que el ejemplo se vea completo en un solo vistazo. */
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 30px 20px;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+header,
+main {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 4px;
+  font-size: 1.6rem;
+}
+
+.subtitulo {
+  margin-top: 0;
+  color: #94a3b8;
+}
+
+.panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  margin-top: 0;
+  color: #38bdf8;
+  font-size: 1.2rem;
+}
+
+p {
+  line-height: 1.55;
+}
+
+code {
+  background: #0f172a;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: Consolas, "Courier New", monospace;
+  color: #7dd3fc;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid #475569;
+  border-radius: 5px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+/* Borde rojo cuando el navegador rechaza un campo obligatorio o el correo */
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+  border-color: #f87171;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #0284c7;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0369a1;
+}
+
+button.peligro {
+  background: #b91c1c;
+}
+
+button.peligro:hover {
+  background: #991b1b;
+}
+
+.visor {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid #38bdf8;
+  background: #0f172a;
+  color: #94a3b8;
+}
+
+#resumen {
+  margin: 0;
+  white-space: pre-line;
+}
